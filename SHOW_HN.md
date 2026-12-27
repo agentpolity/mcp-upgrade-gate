@@ -6,7 +6,7 @@ https://agentpolity.github.io/mcp-upgrade-gate/
 
 ## First comment draft
 
-When an MCP server changes a tool, I still have to find the line in our repo that depends on it. That might be a saved call in a test fixture or a deny rule in `.claude/settings.json`. MCP Upgrade Gate puts the line next to the change and, when it finds one, an input that used to validate.
+When an MCP server changes a tool, I still have to find the line in my repo that depends on it. That might be a saved call in a test fixture or a deny rule in `.claude/settings.json`. MCP Upgrade Gate puts the line next to the change and, when it finds one, an input that used to validate.
 
 I checked the digests of 12 selected pairs of `tools/list` snapshots against HISTOR. In three pairs I found inputs that passed the old schema and failed the new one.
 

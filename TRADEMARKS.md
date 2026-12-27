@@ -1,5 +1,7 @@
 # Project name and marks
 
+This policy covers the AgentPolity name and its Refractive Fault-Shift A-Gate logo.
+
 Under [section 6 of Apache-2.0](LICENSE), the software license grants no general rights to trade names, trademarks, service marks or product names. Reasonable and customary use to describe origin and reproduce the NOTICE is permitted.
 
 - Fork, modify, sell and redistribute code under the license. You may say “Based on MCP Upgrade Gate” and link back to the original source.

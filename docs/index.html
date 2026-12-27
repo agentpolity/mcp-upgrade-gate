@@ -7,7 +7,9 @@
 <link rel="canonical" href="https://agentpolity.github.io/mcp-upgrade-gate/">
 <meta name="description" content="Trace MCP schema changes to the tool references in a consumer repository. Explore historical manifests, counterexamples and token deltas offline.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="assets/brand/agentpolity-favicon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="assets/brand/agentpolity-mark-dark.svg" type="image/svg+xml" sizes="any">
 <title>MCP Upgrade Gate · Upgrade explorer</title>
 <script>try { if (localStorage.getItem("gate-theme")==="light") document.documentElement.dataset.theme="light" } catch {}</script>
 <style>
@@ -45,7 +47,7 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 .quiet{color:var(--muted);font-size:12px}
 header{position:sticky;top:0;background:var(--in);border-bottom:var(--line);z-index:5;height:48px}
 .bar{height:47px;gap:22px}.brand{gap:10px;color:var(--fg);font-size:15px;font-weight:600;letter-spacing:-.028em}
-.brand:hover{text-decoration:none}.gate{width:26px;height:26px;color:var(--accent);stroke-width:2.2;stroke-linejoin:miter;stroke-linecap:square}
+.brand:hover{text-decoration:none}.gate{display:block;flex:none;background:#0A0C10;border-radius:5px}
 .version,kbd{font-size:11px;background:var(--panel);border:var(--line);line-height:18px;padding:0 5px;color:var(--muted);border-radius:3px}
 .version{letter-spacing:0;font-weight:400}.right{margin-left:auto}
 .bar>a:not(.brand),.jump{font:13px/1.2 Geist,Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted)}
@@ -177,7 +179,7 @@ footer .links{margin:0 0 14px}
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 </defs></svg>
 <header><div class="wrap bar">
-<a class="brand flex" href="#top"><svg class="gate" viewBox="0 0 26 26" aria-hidden="true"><path d="M9 3H3v20h6m8-20h6v20h-6M8 16l5-6 5 6M13 10v10"/></svg>MCP Upgrade Gate <span class="version">v0.1.0</span></a>
+<a class="brand flex" href="#top"><img class="gate" src="assets/brand/agentpolity-mark-transparent.svg" width="31" height="31" alt="AgentPolity"> MCP Upgrade Gate <span class="version">v0.1.0</span></a>
 <button class="jump right" id="jump"><svg><use href="#glass"/></svg>Search <kbd>/</kbd></button>
 <a href="https://github.com/agentpolity/mcp-upgrade-gate">GitHub ↗</a>
 <a href="#methods">Methodology</a><a href="#setup">Quickstart</a>

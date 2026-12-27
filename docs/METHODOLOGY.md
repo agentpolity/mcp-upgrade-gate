@@ -33,7 +33,15 @@ Store a full `tools/list` result with a stable, non-sensitive scope label in `.m
 }
 ```
 
-The snapshot wraps the merged `tools/list` array with capture metadata. Keep `serverInfo.version` to detect changes reported under the same version. A complete manifest has a nonempty `scope`, `complete: true`, no pending `nextCursor`, and `status` omitted or set to `"ok"`. Include at least one tool. Each tool needs a unique nonempty string name and an object `inputSchema`. If present, `description` must be a string and `annotations` an object.
+The snapshot combines all pages of `tools/list` in one `tools` array. Save the object above without a JSON-RPC envelope. The example is a valid input to `capture --snapshot` in v0.1.0.
+
+| Field | v0.1.0 behavior |
+| --- | --- |
+| `scope` | Use a nonempty label. It must match the import's `--scope` and match across the two snapshots being compared. |
+| `complete`, `status`, `nextCursor` | `complete` must be the boolean `true`. Omit `status` or set it to `"ok"`. Omit `nextCursor` after the last page. A pending cursor prevents comparison. |
+| `tools[]` | Provide a nonempty array. Each tool needs a unique nonempty string `name` and an object `inputSchema`. If present, `description` must be a string and `annotations` an object. |
+| `serverInfo` | Optional on import. Keep the initialization object with its `version` to detect changed definitions under the same nonempty version. |
+| `method` | Successful stdio captures add `"isolated stdio, profile-specific"`. A successful snapshot import preserves the supplied fields. |
 
 ### Approve the first snapshot
 
@@ -64,7 +72,9 @@ uvx mcp-upgrade-gate capture inventory --scope local-inventory-read-v1 --source 
 
 The collector only requests initialization and paged `tools/list`. It never calls tools or forwards credentials from your shell. It requires macOS `sandbox-exec` or Linux `bubblewrap` with working namespaces. The sandbox denies networking, uses a temporary home and exposes runtime and specified program paths. Do not pass secrets or run arbitrary third-party binaries. Use a dedicated isolated environment for untrusted software. The sandbox cannot protect you from hostile code.
 
-Missing isolation, a startup failure, truncated pagination, repeated cursors or an empty list produce an `INCOMPLETE` candidate. Capture can write that status and exit successfully. A supplied `--source` file can still yield static names and line numbers for JS/TS `server.tool`, `registerTool` and Python `@mcp.tool` with literal names. The fallback cannot recover dynamic registrations or full schemas. Partial evidence cannot prove deletion.
+Missing isolation, a startup failure, truncated pagination, repeated cursors, an empty list or a failed snapshot import can produce an incomplete candidate. Inspect the saved file even when `capture` exits `0`. It records the requested `scope`, `status: "INCOMPLETE"`, `complete: false`, `tools: []`, a `reason` and a `static` array. A scan warns and skips the affected comparison. Approval rejects that candidate.
+
+With `--source`, the `static` entries can contain `name`, `line` and `syntax` for JS/TS `server.tool`, `registerTool` and Python `@mcp.tool` with literal names. The fallback cannot recover dynamic registrations or full schemas. Partial evidence cannot prove deletion.
 
 ## Policy and output
 
@@ -111,11 +121,30 @@ Warnings also include missing pins, reviewable aliases, changed outputs and chan
 | `1` | At least one unsuppressed blocking finding. |
 | `2` | Operational error, such as an unreadable Git base. |
 
-Use `--json` for complete review data, `--sarif FILE` and `--summary FILE` for CI outputs. The CLI neither uploads reports nor posts review comments.
+### JSON and SARIF 2.1.0
+
+Use `--json` to write the scan report to stdout. Its top-level keys are `files`, `references`, `comparisons` and `findings`. The [explorer dataset](leaderboard.json) is a separate historical data file. The following demo writes both report formats and a Markdown job summary. Expect exit `1` from the simulated blocks.
+
+```sh
+uvx --from 'mcp-upgrade-gate==0.1.0' mcp-upgrade-gate --json --sarif gate.sarif --summary gate.md demo > gate.json
+```
+
+`gate.sarif` has `version: "2.1.0"` and a single run with `runs[0].tool.driver.name` set to `MCP Upgrade Gate`. Each reported finding produces one entry in `runs[0].results`. An empty scan result yields `results: []`.
+
+| Field within each SARIF result | Source in the corresponding JSON finding |
+| --- | --- |
+| `ruleId` | `code` |
+| `level` | `error` for `BREAKING_CONTRACT` and `PERMISSION_BYPASS`, otherwise `warning`, including `INCOMPLETE` |
+| `message.text` | `reason` followed by one space and the tool name, or an empty suffix when the name is absent |
+| `partialFingerprints["mcpUpgradeGate/v1"]` | `id`, the 20-character finding fingerprint |
+| `locations[0].physicalLocation.artifactLocation.uri` | `file`, the primary path |
+| `locations[0].physicalLocation.region.startLine` | `line`, the one-based starting line |
+
+SARIF carries one location per finding. Match the fingerprint to `findings[].id` in the same scan for additional locations, saved-call references, counterexamples and failing schema paths when available. With `--base`, both formats include only findings whose IDs were absent from the base scan. The CLI neither uploads reports nor posts review comments.
 
 ## Canonicalization and counterexamples
 
-For manifest identity the CLI sorts tools by name, canonicalizes JSON with [RFC 8785 (JCS)](https://www.rfc-editor.org/rfc/rfc8785) and computes SHA-256. Duplicate JSON keys and unsafe integers are rejected. For historical digest verification the original array order is preserved. These hashes answer different questions.
+The comparison hashes (`old`, `new` and, when available, `initial`) use SHA-256 over the [RFC 8785 (JCS)](https://www.rfc-editor.org/rfc/rfc8785) bytes of the tool array sorted by name. Snapshot metadata such as `serverInfo.version` is outside that array. The 16-character digest prefix printed by `approve` covers the entire canonical snapshot, including metadata. Duplicate JSON keys and unsafe integers are rejected. Historical digest verification preserves the original tool array order.
 
 The checker tests a finite set of typed inputs against both schemas. A counterexample must pass the old declaration and fail the new one. The reducer keeps the same failing rule and tries deletions and smaller scalars. A minimal example is one that none of those tested reductions could shrink further. An absent counterexample cannot prove equivalence.
 
@@ -158,6 +187,6 @@ uv run --frozen python scripts/recheck.py
 uv build --no-sources
 ```
 
-The explorer embeds its data and can be opened locally or deployed from `docs/` with the Pages workflow. Keep the wheel and JSON next to the page for downloads. The two-field form creates a local draft. Opening and submitting a public issue are separate, explicit actions.
+The explorer embeds its data and can be opened locally or deployed from `docs/` with the Pages workflow. Keep `assets/brand/` beside the page for the header and icons, and the wheel and JSON beside it for downloads. The two-field form creates a local draft. Opening and submitting a public issue are separate, explicit actions.
 
 [Release guide](../RELEASING.md) · [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Attribution](../NOTICE) · [Data corrections](https://github.com/agentpolity/mcp-upgrade-gate/issues/new?template=data-correction.yml)
