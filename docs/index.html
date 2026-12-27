@@ -6,6 +6,21 @@
 <meta name="repository" content="agentpolity/mcp-upgrade-gate">
 <link rel="canonical" href="https://agentpolity.github.io/mcp-upgrade-gate/">
 <meta name="description" content="Trace MCP schema changes to the tool references in a consumer repository. Explore historical manifests, counterexamples and token deltas offline.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgentPolity">
+<meta property="og:url" content="https://agentpolity.github.io/mcp-upgrade-gate/">
+<meta property="og:title" content="MCP Upgrade Gate · Will your MCP calls break?">
+<meta property="og:description" content="Explore real MCP upgrades, then scan your Git repo offline to find affected calls and permission rules by file and line.">
+<meta property="og:image" content="https://agentpolity.github.io/mcp-upgrade-gate/assets/brand/mcp-upgrade-gate-social-preview-1280x640.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="AgentPolity MCP Upgrade Gate. Trace breaking tool changes to the exact file and line in your repo. Run uvx mcp-upgrade-gate demo.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP Upgrade Gate · Will your MCP calls break?">
+<meta name="twitter:description" content="Explore real MCP upgrades, then scan your Git repo offline to find affected calls and permission rules by file and line.">
+<meta name="twitter:image" content="https://agentpolity.github.io/mcp-upgrade-gate/assets/brand/mcp-upgrade-gate-social-preview-1280x640.png">
+<meta name="twitter:image:alt" content="AgentPolity MCP Upgrade Gate. Trace breaking tool changes to the exact file and line in your repo. Run uvx mcp-upgrade-gate demo.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="assets/brand/agentpolity-favicon-64.png" type="image/png" sizes="64x64">
@@ -60,9 +75,13 @@ header{position:sticky;top:0;background:var(--in);border-bottom:var(--line);z-in
 .eyebrow span{color:var(--dim);letter-spacing:.035em}
 h1{font-size:clamp(2rem,3.6vw,2.85rem);font-weight:600;letter-spacing:-0.035em;line-height:1.13;margin:10px 0 12px}
 .hero p{max-width:560px;color:var(--muted);font-size:15px;line-height:1.53}
+.repo-links{display:flex;align-items:center;gap:0 18px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:500}
+.repo-links a{display:inline-flex;align-items:center;min-height:28px}
+.repo-links .source{display:none}
 .install{border:var(--line);background:var(--panel);min-width:0}
 .switches{gap:0;border-bottom:var(--line)}
 .switches button,.filters button{height:37px;position:relative;font-weight:500;color:var(--muted);font-size:13px;padding:0 15px}
+.switches button{white-space:nowrap}
 .switches button[aria-pressed=true],.filters button[aria-pressed=true]{color:var(--accent)}
 .switches button[aria-pressed=true]:after,.filters button[aria-pressed=true]:after{position:absolute;content:"";background:var(--accent);bottom:-1px;left:0;right:0;height:2px}
 .status{margin-left:auto;font-size:10px;gap:7px;color:var(--green);padding:0 15px}
@@ -170,6 +189,16 @@ footer .links{margin:0 0 14px}
 @media(max-width:710px){.bar>a:not(.brand),.bar .jump,.version{display:none}.bar #theme{margin-left:auto}.hero{padding:24px 0 18px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:28px}.stat{padding:11px 14px}.stat .unit{font-size:10px}.head,.row{grid-template-columns:minmax(0,1fr) 88px 45px 68px;padding:0 10px;gap:5px}.track{width:100%}.delta{flex-direction:column;gap:3px;align-items:end}.row small{font-size:10px}.filters button{height:39px}.filterbar{flex-direction:column-reverse;gap:0;align-items:stretch;padding:10px 10px 0}.search{max-width:none;height:33px}.filters{justify-content:space-between}.search kbd{display:none}.explore{margin:20px 0 10px}.explore h2{font-size:17px}.hint{font-size:11.5px}.prompt{padding:9px 10px;gap:6px;min-height:50px}.switches button{font-size:12px;padding:0 12px}.hint{padding:8px 10px}.status{padding:0 11px}.links a{font-size:13px}.bottom section{padding:15px}.bottom{margin-top:16px}.head{font-size:10px}.close{height:34px;width:34px}}
 @media(max-width:490px){.wrap{width:calc(100% - 32px)}.hero h1{margin:8px 0 10px}.hero p{font-size:13.5px}.eyebrow{font-size:10px}.explore{gap:8px}#count{padding-left:8px;font-size:11px}.download{margin-left:auto;font-size:12px;gap:4px}#sort{white-space:nowrap;letter-spacing:0;font-size:9px}.head,.row{grid-template-columns:minmax(0,1fr) 71px 40px 64px;gap:4px}.row strong{font-size:12.5px}.row small{font-size:9.8px;overflow-wrap:anywhere}.tag{font-size:10.5px;gap:5px}.tag:before{width:4px;height:4px}.num{font-size:11px}.row{padding-top:7px;padding-bottom:7px}.filters button{font-size:11.5px;padding:0 4px}.track{width:52px;height:3px}.switches button{padding:0 10px}.prompt .copy{padding:5px 7px;font-size:11px}.prompt .copy svg{display:none}#command{font-size:11.5px}.status{font-size:9px}.detail-head .mono{font-size:10px}.detail-head h2{font-size:14px}.content{padding:13px}.ref,.outcomes,.codebox pre{font-size:11px}.stat .label{letter-spacing:.025em}.stat .unit{display:none}.bottom h2{font-size:17px}.detail-head{gap:5px}.detail-head .close{margin-left:auto}.detail-head .tag{display:none}}
 @media(max-width:370px){#count,.status{display:none}.head,.row{grid-template-columns:minmax(0,1fr) 62px 45px}.head span:nth-child(3),.row .num:not(.delta){display:none}.stat{padding:10px}.filters button{padding:0 2px}#sort{font-size:8px}}
+@media(max-width:710px){
+ .repo-links{margin:3px 0 -8px;font-size:12.5px}
+ .repo-links a,.repo-links .source{display:inline-flex;min-height:40px}
+ .switches button{height:42px}
+ .hint{flex-wrap:nowrap}
+}
+@media(max-width:460px){
+ .switches .status{display:none}
+ .switches button{flex:1;padding:0 4px}
+}
 </style>
 </head>
 <body>
@@ -189,10 +218,14 @@ footer .links{margin:0 0 14px}
 <section class="hero">
 <div><div class="flex eyebrow"><i></i>Compatibility report <span>/ &nbsp; 27 DEC 2026</span></div>
 <h1>Will your MCP calls break?</h1>
-<p>Compare historical tool definitions, replay rejected inputs and see which lines in a consumer repository need attention.</p></div>
+<p>Explore real tool changes, then scan your Git repo offline to find affected calls and permission rules by file and line.</p>
+<nav class="repo-links" aria-label="Repository resources">
+<a class="source" href="https://github.com/agentpolity/mcp-upgrade-gate">Source on GitHub ↗</a>
+<a href="https://github.com/agentpolity/mcp-upgrade-gate/blob/main/docs/METHODOLOGY.md#snapshot-schema">Pin your first snapshot ↗</a>
+</nav></div>
 <div class="install">
-<div class="switches"><button data-tab="uvx" aria-pressed="true">uvx</button><button data-tab="cli" aria-pressed="false">CLI</button><button data-tab="ci" aria-pressed="false">GitHub Action</button><span class="status"><b></b>Offline scan</span></div>
-<div class="prompt"><span class="mono" id="prompt">$</span><pre id="command"></pre><button class="copy right" data-copy="command"><svg><use href="#clipboard"/></svg>Copy</button></div>
+<div class="switches" role="group" aria-label="Choose a command"><button data-tab="uvx" aria-pressed="true">Try demo</button><button data-tab="cli" aria-pressed="false">Scan your repo</button><button data-tab="ci" aria-pressed="false">GitHub Action</button><span class="status"><b></b>Offline scan</span></div>
+<div class="prompt"><span class="mono" id="prompt">$</span><pre id="command" aria-live="polite"></pre><button class="copy right" data-copy="command"><svg><use href="#clipboard"/></svg>Copy</button></div>
 <div class="between hint"><span id="guide"></span><a href="mcp_upgrade_gate-0.1.0-py3-none-any.whl" download>Wheel ↓</a></div>
 </div></section>
 <div class="stats" aria-label="Measured comparisons excluding static cases and controls">
@@ -215,9 +248,14 @@ footer .links{margin:0 0 14px}
 </main>
 <div class="bottom">
 <section class="panel" id="setup"><h2>Run in your repository</h2>
-<p>Use Python 3.11+ and uv. The demo has three deliberate blocks and exits 1. First installation may download dependencies. Runtime checks use no API key, telemetry or model.</p>
+<p>Use Python 3.11+ and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. The first run may download dependencies. Scans run locally without API keys, telemetry or a model.</p>
+<div class="flex"><h3>Scan tracked files</h3><button class="copy right" data-copy="scan">Copy command</button></div>
+<p>After the demo, open your Git repository and run the same command without <code>demo</code>. No separate install is needed.</p>
+<pre id="scan">uvx mcp-upgrade-gate</pre>
+<p>A first scan finds references and unpinned versions. Without comparable snapshots, <code>INCOMPLETE</code> is a warning. Historical matches are advisory.</p>
+<p>To check an upgrade, <a href="https://github.com/agentpolity/mcp-upgrade-gate/blob/main/docs/METHODOLOGY.md#snapshot-schema">pin your first snapshot</a>, replace the current tool list with a complete capture under the same scope, then rerun the scan.</p>
 <div class="flex"><h3>Try the wheel</h3><button class="copy right" data-copy="one">Copy command</button></div><pre id="one"></pre>
-<p id="wheelHelp"></p><p>Install with <code>uv tool install .</code> from the source directory. Run <code>mcp-upgrade-gate</code> inside a consumer checkout. Without a comparable pair of complete manifests, historical matches are advisory.</p>
+<p id="wheelHelp"></p>
 <div class="flex"><h3>Pull request check</h3><button data-copy="ci" class="copy right">Copy YAML</button></div><pre id="ci">name: MCP Upgrade Gate
 on: [pull_request]
 permissions: {contents: read}
@@ -262,11 +300,20 @@ const file='mcp_upgrade_gate-0.1.0-py3-none-any.whl',local=location.protocol==='
 $('#one').textContent='uvx --from '+(local?'./docs/'+file:'"'+new URL(file,location.href).href+'"')+' mcp-upgrade-gate demo';
 $('#wheelHelp').textContent=local?'Run from the project root. If you downloaded the wheel separately, use its local path.':'This uses the wheel hosted next to the explorer.';
 // gate:install
-const quickStart=['uvx mcp-upgrade-gate demo','PyPI · Demo exits 1 by design.'];
+const quickStart=['uvx mcp-upgrade-gate demo','Three deliberate blocks. Demo exits 1 by design.'];
 const actionHelp='Use the official Action with a read-only checkout.';
 // /gate:install
-const commands={uvx:quickStart,cli:['mcp-upgrade-gate','After installation · Scan tracked files in this checkout.'],ci:[$('#ci').textContent,actionHelp]};
+const commands={uvx:quickStart,cli:[$('#scan').textContent,'Run in your repo. Add snapshots to compare.'],ci:[$('#ci').textContent,actionHelp]};
+const copyFeedback=new WeakMap();
+function resetCopy(button){
+ const state=copyFeedback.get(button);
+ if(!state)return;
+ clearTimeout(state.timer);
+ button.replaceChildren(...state.label);
+ copyFeedback.delete(button);
+}
 function tab(k){
+ resetCopy($('[data-copy="command"]'));
  all('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));
  $('#command').textContent=commands[k][0];$('#guide').textContent=commands[k][1];$('#prompt').hidden=k==='ci';
 }
@@ -382,7 +429,10 @@ document.addEventListener('click',async e=>{
  const value=$('#'+b.dataset.copy).textContent;
  try{await navigator.clipboard.writeText(value)}
  catch{const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){window.prompt('Copy this text',value);return}}
- if(!b.dataset.busy){const prior=b.innerHTML;b.dataset.busy='1';b.textContent='Copied';setTimeout(()=>{b.innerHTML=prior;delete b.dataset.busy},1300)}
+ if(!b.isConnected||$('#'+b.dataset.copy)?.textContent!==value)return;
+ resetCopy(b);
+ copyFeedback.set(b,{label:[...b.childNodes],timer:setTimeout(()=>resetCopy(b),1300)});
+ b.textContent='Copied';
 });
 $('form').onsubmit=e=>{
  e.preventDefault();
