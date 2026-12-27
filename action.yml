@@ -1,0 +1,47 @@
+name: MCP Upgrade Gate
+description: Check consumer references and pinned manifests locally without starting MCP servers.
+branding:
+  icon: shield
+  color: blue
+inputs:
+  base:
+    description: Trusted Git commit for incremental findings. Empty scans the full checkout.
+    required: false
+    default: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+  root:
+    description: Consumer checkout path
+    required: false
+    default: .
+  wheelhouse:
+    description: Trusted local directory with the exact project wheel and all dependency wheels
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: '0.12.10'
+        enable-cache: false
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        SCAN_ROOT: ${{ inputs.root }}
+        WHEELS: ${{ inputs.wheelhouse }}
+      run: |
+        set -euo pipefail
+        flags=(--root "$SCAN_ROOT")
+        if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+          [[ "$BASE" =~ ^[0-9a-fA-F]{40}$ ]] || { echo 'Expected a full Git commit SHA' >&2; exit 2; }
+          flags+=(--base "$BASE")
+        fi
+        opts=(--no-config --no-env-file --isolated --no-build --python 3.12)
+        if [[ -n "$WHEELS" ]]; then
+          opts+=(--offline --no-index --find-links "$WHEELS")
+        fi
+        status=0
+        uvx "${opts[@]}" --from 'mcp-upgrade-gate==0.1.0' mcp-upgrade-gate "${flags[@]}" \
+          --summary "$GITHUB_STEP_SUMMARY" --sarif "$RUNNER_TEMP/mcp-upgrade-gate.sarif" \
+          > "$RUNNER_TEMP/mcp-upgrade-gate.log" || status=$?
+        echo "MCP Upgrade Gate returned $status. See job summary and runner SARIF."
+        exit "$status"

@@ -1,0 +1,26 @@
+MCP Upgrade Gate
+Official repository: https://github.com/agentpolity/mcp-upgrade-gate
+Leaderboard: https://agentpolity.github.io/mcp-upgrade-gate/
+Copyright 2026 MCP Upgrade Gate contributors
+
+Project software is licensed under Apache-2.0. The derived historical
+comparison dataset (including the bundled history index and the copies
+embedded in the explorer) is distributed under CC BY 4.0 to the extent
+of the contributors' rights. Keep this attribution with redistributed data.
+
+Title: HISTOR public transparency log of MCP tool definitions
+Author: alexar76 / HISTOR
+Source: https://histor.modelmarket.dev/datasets/
+        https://github.com/alexar76/histor
+License: https://creativecommons.org/licenses/by/4.0/
+Changes made: filtered, normalized with RFC 8785 JCS, and evaluated for directional JSON Schema breaking changes by MCP Upgrade Gate
+
+Third-party schemas and extracts remain subject to their original terms.
+Where provided, individual source links appear in the data. No endorsement
+or affiliation is implied by the use of a name or example.
+
+The bundled o200k_base tokenizer assets are from OpenAI tiktoken.
+https://github.com/openai/tiktoken
+Copyright (c) 2022 OpenAI, Shantanu Jain
+The MIT notice is included in src/mcp_upgrade_gate/data/TIKTOKEN-LICENSE
+and in the installed package under mcp_upgrade_gate/data/TIKTOKEN-LICENSE.

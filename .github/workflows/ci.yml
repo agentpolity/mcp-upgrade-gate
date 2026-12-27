@@ -1,0 +1,60 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.10'
+          python-version: ${{ matrix.python }}
+      - run: |
+          uv python install "${{ matrix.python }}"
+          uv lock --check
+          uv sync --frozen
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+          uv run --frozen pytest -q
+          uv run --frozen python scripts/recheck.py
+          uv run --frozen python scripts/check_wheel.py
+  action-smoke:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: '3.12'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.12.10'
+      - name: Prepare the local wheel and locked dependencies before publication
+        run: |
+          uv python install 3.12
+          uv build --wheel --out-dir "$RUNNER_TEMP/wheels"
+          uv export --frozen --no-dev --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
+          uvx --from pip pip download --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/requirements.txt" -d "$RUNNER_TEMP/wheels"
+          mkdir "$RUNNER_TEMP/consumer"
+          printf '%s\n' 'Use nextjs_call' > "$RUNNER_TEMP/consumer/AGENTS.md"
+      - uses: ./
+        with:
+          root: ${{ runner.temp }}/consumer
+          wheelhouse: ${{ runner.temp }}/wheels
+          base: ''
+      - name: Verify the consumer finding
+        run: |
+          grep -q HISTORICAL_MATCH "$RUNNER_TEMP/mcp-upgrade-gate.log"
+          test -s "$RUNNER_TEMP/mcp-upgrade-gate.sarif"

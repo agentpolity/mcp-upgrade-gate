@@ -1,0 +1,3545 @@
+{
+  "title": "MCP Upgrade Gate",
+  "license": "CC-BY-4.0",
+  "attribution": {
+    "title": "HISTOR public transparency log of MCP tool definitions",
+    "author": "alexar76 / HISTOR",
+    "source": [
+      "https://histor.modelmarket.dev/datasets/",
+      "https://github.com/alexar76/histor"
+    ],
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "filtered, normalized with RFC 8785 JCS, and evaluated for directional JSON Schema breaking changes by MCP Upgrade Gate"
+  },
+  "disclaimer": "Independent historical comparisons. No affiliation with or endorsement by the named vendors. Names and trademarks belong to their respective owners. Third-party materials retain their own terms. Simulated references and schema rejections do not establish outages, authorization failures or cache bills.",
+  "cases": [
+    {
+      "slug": "mongodb",
+      "title": "MongoDB",
+      "category": "Contract",
+      "label": "One index definition per call",
+      "note": "The definition array now requires exactly one element. Empty and two-item arrays validate only against 3.5.0. A separate insert-many sample also fails.",
+      "tool": "create-index",
+      "versions": [
+        "3.5.0",
+        "3.6.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/98388baf698e7bff",
+        "Upstream": "https://github.com/mongodb-js/mongodb-mcp-server",
+        "Before": "https://registry.npmjs.org/mongodb-mcp-server/3.5.0",
+        "After": "https://registry.npmjs.org/mongodb-mcp-server/3.6.0",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/391079/cost"
+      },
+      "profile": [
+        {
+          "package": "mongodb-mcp-server",
+          "version": "3.5.0",
+          "observed": "2026-12-14T02:34:03Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-onfWOsMZgjZVI1d5rFPH882jwVpeC7GifANwb97qWCs=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mongodb-mcp-server",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/98388baf698e7bff",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/98388baf698e7bff",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 391079,
+          "registry": {
+            "integrity": "sha512-58bSf0RhFJurWmFX/GQ8lCHy4N4uJ7nvKcI3bh35FYKooCp0BzPhlBm5JccpfgsjJHvzMJFRmtgedRgcBYIjEA==",
+            "tarball": "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.5.0.tgz",
+            "url": "https://registry.npmjs.org/mongodb-mcp-server/3.5.0"
+          }
+        },
+        {
+          "package": "mongodb-mcp-server",
+          "version": "3.6.0",
+          "observed": "2026-12-20T17:02:07Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-o2mwN45x6geRzFE6X5ozobL8HxVER5rUO92AqOIiqGU=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mongodb-mcp-server",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/98388baf698e7bff",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/98388baf698e7bff",
+          "method": "recorded list, JCS verified",
+          "change": 391079,
+          "registry": {
+            "integrity": "sha512-2V/Vziicf/Vg7C1I3GCtpJ0k6GQFay4QkzU4NqFfM1B4Qhz4n+Rs8S7MEVYUCbW7TKfBeYoU4jDo1Mg88Kvrrg==",
+            "tarball": "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.6.0.tgz",
+            "url": "https://registry.npmjs.org/mongodb-mcp-server/3.6.0"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"mongodb/create-index\"]\n---",
+        "simulated": true
+      },
+      "tests": [
+        {
+          "tool": "create-index",
+          "path": "$.definition",
+          "rule": "$.properties.definition.minItems",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "collection": "events",
+            "connectionId": "demo",
+            "database": "demo",
+            "definition": []
+          },
+          "minimal": {
+            "collection": "",
+            "connectionId": "",
+            "database": "",
+            "definition": []
+          },
+          "schema": [
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "connectionId": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "classic"
+                          },
+                          "keys": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "const": 1
+                                },
+                                {
+                                  "type": "number",
+                                  "const": -1
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2d"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2dsphere"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "text"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "geoHaystack"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "hashed"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "keys"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "vectorSearch"
+                          },
+                          "fields": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "filter"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "vector"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "numDimensions": {
+                                      "default": 1024,
+                                      "type": "number",
+                                      "minimum": 1,
+                                      "maximum": 8192
+                                    },
+                                    "similarity": {
+                                      "default": "euclidean",
+                                      "type": "string",
+                                      "enum": [
+                                        "cosine",
+                                        "euclidean",
+                                        "dotProduct"
+                                      ]
+                                    },
+                                    "quantization": {
+                                      "default": "none",
+                                      "type": "string",
+                                      "enum": [
+                                        "none",
+                                        "scalar",
+                                        "binary"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "autoEmbed"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "model": {
+                                      "type": "string",
+                                      "enum": [
+                                        "voyage-4",
+                                        "voyage-4-large",
+                                        "voyage-4-lite",
+                                        "voyage-code-3"
+                                      ]
+                                    },
+                                    "modality": {
+                                      "type": "string",
+                                      "enum": [
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path",
+                                    "model",
+                                    "modality"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "fields"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "search"
+                          },
+                          "analyzer": {
+                            "default": "lucene.standard",
+                            "type": "string"
+                          },
+                          "mappings": {
+                            "type": "object",
+                            "properties": {
+                              "dynamic": {
+                                "default": false,
+                                "anyOf": [
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typeSet": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "typeSet"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {},
+                                      "additionalProperties": true
+                                    },
+                                    {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {},
+                                        "additionalProperties": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "additionalProperties": true
+                          },
+                          "numPartitions": {
+                            "default": "1",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "1"
+                              },
+                              {
+                                "type": "string",
+                                "const": "2"
+                              },
+                              {
+                                "type": "string",
+                                "const": "4"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "mappings"
+                        ],
+                        "additionalProperties": true
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "connectionId",
+                "database",
+                "collection",
+                "definition"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "connectionId": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "definition": {
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "classic"
+                          },
+                          "keys": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "const": 1
+                                },
+                                {
+                                  "type": "number",
+                                  "const": -1
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2d"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2dsphere"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "text"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "geoHaystack"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "hashed"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "keys"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "vectorSearch"
+                          },
+                          "fields": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "filter"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "vector"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "numDimensions": {
+                                      "default": 1024,
+                                      "type": "number",
+                                      "minimum": 1,
+                                      "maximum": 8192
+                                    },
+                                    "similarity": {
+                                      "default": "euclidean",
+                                      "type": "string",
+                                      "enum": [
+                                        "cosine",
+                                        "euclidean",
+                                        "dotProduct"
+                                      ]
+                                    },
+                                    "quantization": {
+                                      "default": "none",
+                                      "type": "string",
+                                      "enum": [
+                                        "none",
+                                        "scalar",
+                                        "binary"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "autoEmbed"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "model": {
+                                      "type": "string",
+                                      "enum": [
+                                        "voyage-4",
+                                        "voyage-4-large",
+                                        "voyage-4-lite",
+                                        "voyage-code-3"
+                                      ]
+                                    },
+                                    "modality": {
+                                      "type": "string",
+                                      "enum": [
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path",
+                                    "model",
+                                    "modality"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "fields"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "search"
+                          },
+                          "analyzer": {
+                            "default": "lucene.standard",
+                            "type": "string"
+                          },
+                          "mappings": {
+                            "type": "object",
+                            "properties": {
+                              "dynamic": {
+                                "default": false,
+                                "anyOf": [
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typeSet": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "typeSet"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {},
+                                      "additionalProperties": true
+                                    },
+                                    {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {},
+                                        "additionalProperties": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "additionalProperties": true
+                          },
+                          "numPartitions": {
+                            "default": "1",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "1"
+                              },
+                              {
+                                "type": "string",
+                                "const": "2"
+                              },
+                              {
+                                "type": "string",
+                                "const": "4"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "mappings"
+                        ],
+                        "additionalProperties": true
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "connectionId",
+                "database",
+                "collection",
+                "definition"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "sourceSchemaHash": [
+            "c84d7b747dce83659ae9587780ca3632e635290209b471dd170ffd2d3dd07e67",
+            "0e2ae89b52c9b40dbada481fc1ea095bb09d88ea988de3796cf8900d80f19399"
+          ]
+        },
+        {
+          "tool": "create-index",
+          "path": "$.definition",
+          "rule": "$.properties.definition.maxItems",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "collection": "events",
+            "connectionId": "demo",
+            "database": "demo",
+            "definition": [
+              {
+                "keys": {},
+                "type": "classic"
+              },
+              {
+                "keys": {},
+                "type": "classic"
+              }
+            ]
+          },
+          "minimal": {
+            "collection": "",
+            "connectionId": "",
+            "database": "",
+            "definition": [
+              {
+                "keys": {},
+                "type": "classic"
+              },
+              {
+                "keys": {},
+                "type": "classic"
+              }
+            ]
+          },
+          "schema": [
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "connectionId": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "classic"
+                          },
+                          "keys": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "const": 1
+                                },
+                                {
+                                  "type": "number",
+                                  "const": -1
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2d"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2dsphere"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "text"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "geoHaystack"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "hashed"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "keys"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "vectorSearch"
+                          },
+                          "fields": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "filter"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "vector"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "numDimensions": {
+                                      "default": 1024,
+                                      "type": "number",
+                                      "minimum": 1,
+                                      "maximum": 8192
+                                    },
+                                    "similarity": {
+                                      "default": "euclidean",
+                                      "type": "string",
+                                      "enum": [
+                                        "cosine",
+                                        "euclidean",
+                                        "dotProduct"
+                                      ]
+                                    },
+                                    "quantization": {
+                                      "default": "none",
+                                      "type": "string",
+                                      "enum": [
+                                        "none",
+                                        "scalar",
+                                        "binary"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "autoEmbed"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "model": {
+                                      "type": "string",
+                                      "enum": [
+                                        "voyage-4",
+                                        "voyage-4-large",
+                                        "voyage-4-lite",
+                                        "voyage-code-3"
+                                      ]
+                                    },
+                                    "modality": {
+                                      "type": "string",
+                                      "enum": [
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path",
+                                    "model",
+                                    "modality"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "fields"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "search"
+                          },
+                          "analyzer": {
+                            "default": "lucene.standard",
+                            "type": "string"
+                          },
+                          "mappings": {
+                            "type": "object",
+                            "properties": {
+                              "dynamic": {
+                                "default": false,
+                                "anyOf": [
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typeSet": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "typeSet"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {},
+                                      "additionalProperties": true
+                                    },
+                                    {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {},
+                                        "additionalProperties": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "additionalProperties": true
+                          },
+                          "numPartitions": {
+                            "default": "1",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "1"
+                              },
+                              {
+                                "type": "string",
+                                "const": "2"
+                              },
+                              {
+                                "type": "string",
+                                "const": "4"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "mappings"
+                        ],
+                        "additionalProperties": true
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "connectionId",
+                "database",
+                "collection",
+                "definition"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "connectionId": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "definition": {
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "classic"
+                          },
+                          "keys": {
+                            "type": "object",
+                            "propertyNames": {
+                              "type": "string"
+                            },
+                            "additionalProperties": {
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "const": 1
+                                },
+                                {
+                                  "type": "number",
+                                  "const": -1
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2d"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "2dsphere"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "text"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "geoHaystack"
+                                },
+                                {
+                                  "type": "string",
+                                  "const": "hashed"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "keys"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "vectorSearch"
+                          },
+                          "fields": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "filter"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "vector"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "numDimensions": {
+                                      "default": 1024,
+                                      "type": "number",
+                                      "minimum": 1,
+                                      "maximum": 8192
+                                    },
+                                    "similarity": {
+                                      "default": "euclidean",
+                                      "type": "string",
+                                      "enum": [
+                                        "cosine",
+                                        "euclidean",
+                                        "dotProduct"
+                                      ]
+                                    },
+                                    "quantization": {
+                                      "default": "none",
+                                      "type": "string",
+                                      "enum": [
+                                        "none",
+                                        "scalar",
+                                        "binary"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "const": "autoEmbed"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    },
+                                    "model": {
+                                      "type": "string",
+                                      "enum": [
+                                        "voyage-4",
+                                        "voyage-4-large",
+                                        "voyage-4-lite",
+                                        "voyage-code-3"
+                                      ]
+                                    },
+                                    "modality": {
+                                      "type": "string",
+                                      "enum": [
+                                        "text"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "path",
+                                    "model",
+                                    "modality"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "fields"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "search"
+                          },
+                          "analyzer": {
+                            "default": "lucene.standard",
+                            "type": "string"
+                          },
+                          "mappings": {
+                            "type": "object",
+                            "properties": {
+                              "dynamic": {
+                                "default": false,
+                                "anyOf": [
+                                  {
+                                    "type": "boolean"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "typeSet": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "typeSet"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              },
+                              "fields": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {},
+                                      "additionalProperties": true
+                                    },
+                                    {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {},
+                                        "additionalProperties": true
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "additionalProperties": true
+                          },
+                          "numPartitions": {
+                            "default": "1",
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "const": "1"
+                              },
+                              {
+                                "type": "string",
+                                "const": "2"
+                              },
+                              {
+                                "type": "string",
+                                "const": "4"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "mappings"
+                        ],
+                        "additionalProperties": true
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "connectionId",
+                "database",
+                "collection",
+                "definition"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "sourceSchemaHash": [
+            "c84d7b747dce83659ae9587780ca3632e635290209b471dd170ffd2d3dd07e67",
+            "0e2ae89b52c9b40dbada481fc1ea095bb09d88ea988de3796cf8900d80f19399"
+          ]
+        },
+        {
+          "tool": "insert-many",
+          "path": "$.documents",
+          "rule": "$.properties.documents.minItems",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "collection": "events",
+            "connectionId": "demo",
+            "database": "demo",
+            "documents": []
+          },
+          "minimal": {
+            "collection": "",
+            "connectionId": "",
+            "database": "",
+            "documents": []
+          },
+          "schema": [
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "connectionId": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "documents": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "required": [
+                "connectionId",
+                "database",
+                "collection",
+                "documents"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "connectionId": {
+                  "type": "string"
+                },
+                "database": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "documents": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "required": [
+                "connectionId",
+                "database",
+                "collection",
+                "documents"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "sourceSchemaHash": [
+            "0e427f86acf8875c74ef9d41751019ac7b38fb3d8c05abdd3ea03daa3017bbea",
+            "89c47d190d8d1e4b2fa777bd23133122b9835a77f8081dab3268a6442de024a8"
+          ]
+        }
+      ],
+      "metrics": {
+        "server": "mongodb",
+        "old": "a277d63ac319823655235779ac53c7f3cda3c15a5e0bb1a27c03706fdeea582b",
+        "new": "a369b0378e71ea0791cc513a5f9a33a1b2fc1f1544479ad43bdd80a8e222a865",
+        "initial": "a277d63ac319823655235779ac53c7f3cda3c15a5e0bb1a27c03706fdeea582b",
+        "old_version": "3.5.0",
+        "new_version": "3.6.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "create-index",
+          "explain",
+          "export",
+          "insert-many",
+          "mongodb-logs"
+        ],
+        "old_tokens": 14608,
+        "new_tokens": 14698,
+        "histor_old": 14608,
+        "histor_new": 14698,
+        "old_count": 27,
+        "new_count": 27,
+        "tool_delta": {
+          "create-index": 10,
+          "explain": 10,
+          "export": 10,
+          "insert-many": 5,
+          "mongodb-logs": 55
+        },
+        "published": {
+          "before": 14608,
+          "after": 14698,
+          "delta": 90
+        }
+      },
+      "unsupported": [
+        "explain",
+        "export"
+      ]
+    },
+    {
+      "slug": "next",
+      "title": "Vercel Next.js DevTools",
+      "category": "Contract",
+      "label": "String arguments become an object",
+      "note": "The port and toolName fields are now required by the schema. Older descriptions already called them required. The args field changed from string to object.",
+      "tool": "nextjs_call",
+      "versions": [
+        "0.4.0",
+        "0.4.2"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/5be23e2ba327d12e",
+        "Upstream": "https://github.com/vercel/next-devtools-mcp",
+        "Before": "https://registry.npmjs.org/next-devtools-mcp/0.4.0",
+        "After": "https://registry.npmjs.org/next-devtools-mcp/0.4.2",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/220649/cost"
+      },
+      "profile": [
+        {
+          "package": "next-devtools-mcp",
+          "version": "0.4.0",
+          "observed": "2026-11-25T02:12:04Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-oV66Epgm+YsxaGe54/0WXmYe7XCnezF+gfY006KDUBo=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin next-devtools-mcp",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/5be23e2ba327d12e",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/5be23e2ba327d12e",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 220649,
+          "registry": {
+            "integrity": "sha512-PTIoi+TihyztSTPkl+YIesL81wU3pRDo6QCg1wgjvLGfBlXv3yamvQyoI8j/I2t7gqDStXoa7jtn/YUdvcBQuw==",
+            "tarball": "https://registry.npmjs.org/next-devtools-mcp/-/next-devtools-mcp-0.4.0.tgz",
+            "url": "https://registry.npmjs.org/next-devtools-mcp/0.4.0"
+          }
+        },
+        {
+          "package": "next-devtools-mcp",
+          "version": "0.4.2",
+          "observed": "2026-12-20T16:59:35Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-vCVDIjFThoWYPa/y9zr8NvI1eZdurh0xiG3Yx5SA6cQ=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin next-devtools-mcp",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/5be23e2ba327d12e",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/5be23e2ba327d12e",
+          "method": "recorded list, JCS verified",
+          "change": 220649,
+          "registry": {
+            "integrity": "sha512-1KunhCmvvj9lJFzNeIHhX11Op/qhMJGVc+sjQJlRrVvbZg66h/SDZGXrUEb7mW7sri3IkvEKcqZtNk08uInMOw==",
+            "tarball": "https://registry.npmjs.org/next-devtools-mcp/-/next-devtools-mcp-0.4.2.tgz",
+            "url": "https://registry.npmjs.org/next-devtools-mcp/0.4.2"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"next/nextjs_call\"]\n---",
+        "simulated": true
+      },
+      "tests": [
+        {
+          "tool": "nextjs_call",
+          "path": "$.args",
+          "rule": "$.properties.args.type",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "toolName": "get_errors",
+            "args": "{}",
+            "port": "3000"
+          },
+          "minimal": {
+            "args": ""
+          },
+          "schema": [
+            {
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": "string"
+                },
+                "toolName": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "toolName": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "port",
+                "toolName"
+              ]
+            }
+          ],
+          "sourceSchemaHash": [
+            "68a5fe79dbc3d7663b342a10a6569e88f063d65caac9850146436a1f0c2318ce",
+            "e26c261809fe348c82c8dbb763bd288be43c7e5f912f0e1f45cbc9a04be8a306"
+          ]
+        },
+        {
+          "tool": "nextjs_call",
+          "path": "$.port",
+          "rule": "$.required",
+          "oldValid": true,
+          "newValid": false,
+          "input": {},
+          "minimal": {},
+          "schema": [
+            {
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": "string"
+                },
+                "toolName": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "toolName": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "port",
+                "toolName"
+              ]
+            }
+          ],
+          "sourceSchemaHash": [
+            "68a5fe79dbc3d7663b342a10a6569e88f063d65caac9850146436a1f0c2318ce",
+            "e26c261809fe348c82c8dbb763bd288be43c7e5f912f0e1f45cbc9a04be8a306"
+          ]
+        },
+        {
+          "tool": "nextjs_call",
+          "path": "$.toolName",
+          "rule": "$.required",
+          "oldValid": true,
+          "newValid": false,
+          "input": {},
+          "minimal": {},
+          "schema": [
+            {
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": "string"
+                },
+                "toolName": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": [
+                    "string",
+                    "number"
+                  ]
+                },
+                "toolName": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "port",
+                "toolName"
+              ]
+            }
+          ],
+          "sourceSchemaHash": [
+            "68a5fe79dbc3d7663b342a10a6569e88f063d65caac9850146436a1f0c2318ce",
+            "e26c261809fe348c82c8dbb763bd288be43c7e5f912f0e1f45cbc9a04be8a306"
+          ]
+        }
+      ],
+      "metrics": {
+        "server": "next",
+        "old": "a15eba129826f98b316867b9e3fd165e661eed70a77b317e81f634d3a283501a",
+        "new": "bc25432231538685983daff2f73afc36f23579976eae1d31886dd8c79480e9c4",
+        "initial": "a15eba129826f98b316867b9e3fd165e661eed70a77b317e81f634d3a283501a",
+        "old_version": "0.4.0",
+        "new_version": "0.4.2",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "browser_eval",
+          "nextjs_call",
+          "nextjs_docs",
+          "nextjs_index"
+        ],
+        "old_tokens": 1315,
+        "new_tokens": 1592,
+        "histor_old": 1315,
+        "histor_new": 1592,
+        "old_count": 4,
+        "new_count": 4,
+        "tool_delta": {
+          "browser_eval": 50,
+          "nextjs_call": 105,
+          "nextjs_docs": 73,
+          "nextjs_index": 49
+        },
+        "published": {
+          "before": 1315,
+          "after": 1592,
+          "delta": 277
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "chrome",
+      "title": "Chrome DevTools",
+      "category": "Contract",
+      "label": "A selector no longer fits the schema",
+      "note": "The selector property disappeared from a closed object. A saved call with a page ID and selector fails the newer declaration.",
+      "tool": "take_snapshot",
+      "versions": [
+        "1.16.0",
+        "1.17.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/e50c44b0483a5e32",
+        "Upstream": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "Before": "https://registry.npmjs.org/chrome-devtools-mcp/1.16.0",
+        "After": "https://registry.npmjs.org/chrome-devtools-mcp/1.17.0",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/412049/cost"
+      },
+      "profile": [
+        {
+          "package": "chrome-devtools-mcp",
+          "version": "1.16.0",
+          "observed": "2026-12-14T02:22:29Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-BjDk6JF3xRctk//VKvpMEZyps4c4KVYCDqMgdbhO/X8=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin chrome-devtools-mcp",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/e50c44b0483a5e32",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/e50c44b0483a5e32",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 412049,
+          "registry": {
+            "integrity": "sha512-0t1cGc7vJ/msIvAqCklLOA7APphfSSkwdzQiO7wYbLXoJD1aswPfiBpR3K271i/5/6Den7seXCnkeXGVO0G1aw==",
+            "tarball": "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.16.0.tgz",
+            "url": "https://registry.npmjs.org/chrome-devtools-mcp/1.16.0"
+          }
+        },
+        {
+          "package": "chrome-devtools-mcp",
+          "version": "1.17.0",
+          "observed": "2026-12-20T16:43:58Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-67HIvpUOYg1D7DYA1ktQDe/C+qnXkWz3M8brdikkFdU=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin chrome-devtools-mcp",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/e50c44b0483a5e32",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/e50c44b0483a5e32",
+          "method": "recorded list, JCS verified",
+          "change": 412049,
+          "registry": {
+            "integrity": "sha512-ak40ip3Q5hp9U45Dta4nKM1rmG1PhKO66JoQvR1jCdfqK8m/HWPxEhXC9LZT4VVenAUkNjkfnYCjrisX53rHPg==",
+            "tarball": "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.17.0.tgz",
+            "url": "https://registry.npmjs.org/chrome-devtools-mcp/1.17.0"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"chrome/take_snapshot\"]\n---",
+        "simulated": true
+      },
+      "tests": [
+        {
+          "tool": "take_snapshot",
+          "path": "$.selector",
+          "rule": "$.additionalProperties",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "pageId": 1,
+            "selector": "main"
+          },
+          "minimal": {
+            "pageId": 0,
+            "selector": "x"
+          },
+          "schema": [
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "pageId": {
+                  "type": "number"
+                },
+                "verbose": {
+                  "type": "boolean"
+                },
+                "filePath": {
+                  "type": "string"
+                },
+                "selector": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pageId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "properties": {
+                "pageId": {
+                  "type": "number"
+                },
+                "verbose": {
+                  "type": "boolean"
+                },
+                "filePath": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pageId"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "sourceSchemaHash": [
+            "098a34514675c910d3c6fa99d1bb7a1f6437ac8ca5c288765d386c3e60c1ed70",
+            "7f8ba09ecd3286173bc772ff2241c87a99b53fc25a7f5d79ef52e9507917df43"
+          ]
+        }
+      ],
+      "metrics": {
+        "server": "chrome",
+        "old": "0630e4e89177c5172d93ffd52afa4c119ca9b387382956020ea32075b84efd7f",
+        "new": "ebb1c8be950e620d43ec3600d64b500defc2faa9d7916cf733c6eb76292415d5",
+        "initial": "0630e4e89177c5172d93ffd52afa4c119ca9b387382956020ea32075b84efd7f",
+        "old_version": "1.16.0",
+        "new_version": "1.17.0",
+        "added": [
+          "performance_analyze_custom_track"
+        ],
+        "removed": [],
+        "changed": [
+          "screencast_start",
+          "take_snapshot"
+        ],
+        "old_tokens": 7588,
+        "new_tokens": 7932,
+        "histor_old": 7588,
+        "histor_new": 7932,
+        "old_count": 37,
+        "new_count": 38,
+        "tool_delta": {
+          "performance_analyze_custom_track": 315,
+          "screencast_start": 95,
+          "take_snapshot": -66
+        },
+        "published": {
+          "before": 7587,
+          "after": 7932,
+          "delta": 345
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "sentry",
+      "title": "Sentry",
+      "category": "Context",
+      "label": "Seven extra tools in one step",
+      "note": "This successful isolated capture added seven tools. A later 4.9.0 startup exited. No deletion was inferred from it. Dynamic capabilities can differ with credentials.",
+      "tool": "create_dashboard",
+      "versions": [
+        "4.8.0",
+        "4.9.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/739e05edd19d3a6f",
+        "Upstream": "https://github.com/getsentry/toolkit",
+        "Before": "https://registry.npmjs.org/@sentry/mcp-server/4.8.0",
+        "After": "https://registry.npmjs.org/@sentry/mcp-server/4.9.0",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/430789/cost"
+      },
+      "profile": [
+        {
+          "package": "@sentry/mcp-server",
+          "version": "4.8.0",
+          "observed": "2026-12-15T04:06:50Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-S/5IztAjxo4iA+ULnSeyZ8yKeB1751Nj59eWPjNaqyQ=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:843bb63439451f7f87d86e4a33db6bb85e800ac80891541d4c4e24490faf1771",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin sentry-mcp",
+            "network": "no route out",
+            "supplied": {
+              "env": [
+                "SENTRY_ACCESS_TOKEN",
+                "SENTRY_AUTH_TOKEN"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/739e05edd19d3a6f",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/739e05edd19d3a6f",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 430789,
+          "registry": {
+            "integrity": "sha512-XkBXHZ/Cr8TrcaAPfdL0IdDOm6xOFUB2Qz4N3BTUMlCI0t5sKt3frt7ojlByPPXN5DuNtAQ2JL87Va7KwbO7oQ==",
+            "tarball": "https://registry.npmjs.org/@sentry/mcp-server/-/mcp-server-4.8.0.tgz",
+            "url": "https://registry.npmjs.org/@sentry/mcp-server/4.8.0"
+          }
+        },
+        {
+          "package": "@sentry/mcp-server",
+          "version": "4.9.0",
+          "observed": "2026-12-19T21:49:12Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-EscMo7X0AgtRKEQBdPRdb7PE1SJWAVd7KD+TfeF2XRg=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:843bb63439451f7f87d86e4a33db6bb85e800ac80891541d4c4e24490faf1771",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin sentry-mcp",
+            "network": "no route out",
+            "supplied": {
+              "env": [
+                "SENTRY_ACCESS_TOKEN",
+                "SENTRY_AUTH_TOKEN"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/739e05edd19d3a6f",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/739e05edd19d3a6f",
+          "method": "recorded list, JCS verified",
+          "change": 430789,
+          "registry": {
+            "integrity": "sha512-FxHEWryFYI8Nz12twhoAXM6a2phfjRC4Sr3KqRChXrk5dG8+cgSZgYTjmjQ12U9aVN5RW/u2D2Q8rCqJSXvruQ==",
+            "tarball": "https://registry.npmjs.org/@sentry/mcp-server/-/mcp-server-4.9.0.tgz",
+            "url": "https://registry.npmjs.org/@sentry/mcp-server/4.9.0"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"sentry/create_dashboard\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "sentry",
+        "old": "4bfe48ced023c68e2203e50b9d27b267cc8a781d7be75363e7d7963e335aab24",
+        "new": "12c70ca3b5f4020b5128440174f45d6fb3c4d5225601577b283f937de1765d18",
+        "initial": "4bfe48ced023c68e2203e50b9d27b267cc8a781d7be75363e7d7963e335aab24",
+        "old_version": "4.8.0",
+        "new_version": "4.9.0",
+        "added": [
+          "create_dashboard",
+          "create_explore_saved_query",
+          "delete_dashboard",
+          "get_explore_saved_query",
+          "search_agent_names",
+          "update_dashboard",
+          "update_explore_saved_query"
+        ],
+        "removed": [],
+        "changed": [
+          "get_alert_rule",
+          "get_dashboard_details",
+          "get_event_stacktrace",
+          "get_issue_details",
+          "get_profile",
+          "get_sentry_resource",
+          "render_issue_chart",
+          "render_sentry_chart",
+          "search_errors",
+          "search_logs",
+          "search_metrics",
+          "search_profiles",
+          "search_traces"
+        ],
+        "old_tokens": 33213,
+        "new_tokens": 39329,
+        "histor_old": 33213,
+        "histor_new": 39329,
+        "old_count": 79,
+        "new_count": 86,
+        "tool_delta": {
+          "create_dashboard": 1047,
+          "create_explore_saved_query": 1241,
+          "delete_dashboard": 183,
+          "get_alert_rule": -3,
+          "get_dashboard_details": 10,
+          "get_explore_saved_query": 209,
+          "get_profile": 9,
+          "get_sentry_resource": 2,
+          "render_issue_chart": 69,
+          "render_sentry_chart": 70,
+          "search_agent_names": 396,
+          "search_errors": 15,
+          "search_logs": 15,
+          "search_metrics": 15,
+          "search_profiles": -5,
+          "search_traces": 15,
+          "update_dashboard": 1553,
+          "update_explore_saved_query": 1275
+        },
+        "published": {
+          "before": 33213,
+          "after": 39329,
+          "delta": 6116
+        }
+      },
+      "unsupported": [
+        "get_profile",
+        "render_issue_chart",
+        "render_sentry_chart",
+        "search_errors",
+        "search_logs",
+        "search_metrics",
+        "search_traces"
+      ],
+      "failedObservation": {
+        "time": "2026-12-20T17:00:02Z",
+        "version": "4.9.0",
+        "status": "exited",
+        "result": "INCOMPLETE"
+      }
+    },
+    {
+      "slug": "ado",
+      "title": "Microsoft Azure DevOps",
+      "category": "Review",
+      "label": "44 tools, all 44 declarations changed",
+      "note": "Many explicit additionalProperties restrictions were removed. A smaller payload does not certify the speed or correctness of the service. A separate 2.8.1 rename incident is linked below.",
+      "tool": "work",
+      "versions": [
+        "2.11.0",
+        "2.11.1"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/a4840dbb1e1b43a5",
+        "Upstream": "https://github.com/microsoft/azure-devops-mcp",
+        "Earlier incident": "https://github.com/microsoft/azure-devops-mcp/issues/1448",
+        "Before": "https://registry.npmjs.org/@azure-devops/mcp/2.11.0",
+        "After": "https://registry.npmjs.org/@azure-devops/mcp/2.11.1",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/213496/cost"
+      },
+      "profile": [
+        {
+          "package": "@azure-devops/mcp",
+          "version": "2.11.0",
+          "observed": "2026-11-25T00:44:05Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-/IHwwsq/koVi6XNJe/hvBOnhnFIOpW73Sl5Ngtx7ppU=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:843bb63439451f7f87d86e4a33db6bb85e800ac80891541d4c4e24490faf1771",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-azuredevops",
+            "network": "no route out",
+            "supplied": {
+              "env": [
+                "ADO_MCP_AUTH_TOKEN"
+              ],
+              "args": [
+                "histor-sandbox",
+                "--authentication",
+                "envvar"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/a4840dbb1e1b43a5",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/a4840dbb1e1b43a5",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 213496,
+          "registry": {
+            "integrity": "sha512-sxc62at/r5ur7rvFDsqNC4IP52EqVelY1c0+7kBp+H+I5rrz4Fd8ovnrbmi+lvKfG3Vv9bqdsLGfo+/EejXf7g==",
+            "tarball": "https://registry.npmjs.org/@azure-devops/mcp/-/mcp-2.11.0.tgz",
+            "url": "https://registry.npmjs.org/@azure-devops/mcp/2.11.0"
+          }
+        },
+        {
+          "package": "@azure-devops/mcp",
+          "version": "2.11.1",
+          "observed": "2026-12-20T17:00:43Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-APnlOaEl1q5flwaZIC+tvRu5XkcgsFnE06qy7eZ/QDc=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-azuredevops",
+            "network": "no route out",
+            "supplied": {
+              "env": [
+                "ADO_MCP_AUTH_TOKEN"
+              ],
+              "args": [
+                "histor-sandbox",
+                "--authentication",
+                "envvar"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/a4840dbb1e1b43a5",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/a4840dbb1e1b43a5",
+          "method": "recorded list, JCS verified",
+          "change": 213496,
+          "registry": {
+            "integrity": "sha512-rQO7AOEBmB9aA5uWUbNUzDyPUVG4A/gFh9zfhUZagaG40IkNA2ypur2adVZpsl9pVsrXW+r3fjc+fmCdODSymg==",
+            "tarball": "https://registry.npmjs.org/@azure-devops/mcp/-/mcp-2.11.1.tgz",
+            "url": "https://registry.npmjs.org/@azure-devops/mcp/2.11.1"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"ado/work\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "ado",
+        "old": "fc81f0c2cabf928562e973497bf86f04e9e19c520ea56ef74a5e4d82dc7ba695",
+        "new": "00f9e539a125d6ae5f970699202fadbd1bb95e4720b059c4d3aab2ede67f4037",
+        "initial": "fc81f0c2cabf928562e973497bf86f04e9e19c520ea56ef74a5e4d82dc7ba695",
+        "old_version": "2.11.0",
+        "new_version": "2.11.1",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "advsec_get_alert_details",
+          "advsec_get_alerts",
+          "core_get_identity_ids",
+          "core_list_project_teams",
+          "core_list_projects",
+          "pipelines_artifact",
+          "pipelines_build",
+          "pipelines_build_log",
+          "pipelines_definition",
+          "pipelines_run",
+          "pipelines_write",
+          "repo_branch",
+          "repo_create_branch",
+          "repo_file",
+          "repo_file_write",
+          "repo_pull_request",
+          "repo_pull_request_org",
+          "repo_pull_request_thread",
+          "repo_pull_request_thread_write",
+          "repo_pull_request_write",
+          "repo_repository",
+          "repo_search_commits",
+          "search_code",
+          "search_wiki",
+          "search_workitem",
+          "testplan",
+          "testplan_show_test_results_from_build_id",
+          "testplan_test_case_write",
+          "testplan_test_plan_write",
+          "testplan_test_suite_write",
+          "wiki",
+          "wiki_upsert_page",
+          "wit_backlog",
+          "wit_query",
+          "wit_work_item",
+          "wit_work_item_attachment",
+          "wit_work_item_attachment_link",
+          "wit_work_item_attachment_upload",
+          "wit_work_item_comment_write",
+          "wit_work_item_link_write",
+          "wit_work_item_write",
+          "work",
+          "work_capacity_write",
+          "work_iteration_write"
+        ],
+        "old_tokens": 17120,
+        "new_tokens": 16981,
+        "histor_old": 17120,
+        "histor_new": 16981,
+        "old_count": 44,
+        "new_count": 44,
+        "tool_delta": {
+          "advsec_get_alert_details": -5,
+          "advsec_get_alerts": -5,
+          "core_get_identity_ids": -5,
+          "core_list_project_teams": -5,
+          "core_list_projects": -5,
+          "pipelines_artifact": -5,
+          "pipelines_build": -5,
+          "pipelines_build_log": -5,
+          "pipelines_definition": -5,
+          "pipelines_run": -5,
+          "pipelines_write": 17,
+          "repo_branch": -5,
+          "repo_create_branch": -5,
+          "repo_file": -5,
+          "repo_file_write": -5,
+          "repo_pull_request": 5,
+          "repo_pull_request_org": -5,
+          "repo_pull_request_thread": -5,
+          "repo_pull_request_thread_write": 22,
+          "repo_pull_request_write": -5,
+          "repo_repository": -5,
+          "repo_search_commits": -5,
+          "search_code": -5,
+          "search_wiki": -5,
+          "search_workitem": -5,
+          "testplan": -5,
+          "testplan_show_test_results_from_build_id": -5,
+          "testplan_test_case_write": -5,
+          "testplan_test_plan_write": -5,
+          "testplan_test_suite_write": -5,
+          "wiki": -5,
+          "wiki_upsert_page": -5,
+          "wit_backlog": 31,
+          "wit_query": -5,
+          "wit_work_item": -5,
+          "wit_work_item_attachment": -5,
+          "wit_work_item_attachment_link": -5,
+          "wit_work_item_attachment_upload": -5,
+          "wit_work_item_comment_write": -5,
+          "wit_work_item_link_write": -10,
+          "wit_work_item_write": -2,
+          "work": -5,
+          "work_capacity_write": -12,
+          "work_iteration_write": -10
+        },
+        "published": {
+          "before": 17249,
+          "after": 16981,
+          "delta": -268
+        }
+      },
+      "unsupported": [
+        "pipelines_build",
+        "pipelines_definition",
+        "repo_pull_request_thread_write",
+        "wit_backlog",
+        "wit_work_item",
+        "wit_work_item_attachment_link",
+        "wit_work_item_comment_write",
+        "wit_work_item_write"
+      ]
+    },
+    {
+      "slug": "playwright",
+      "title": "Microsoft Playwright",
+      "category": "Review",
+      "label": "Same call, a different history window",
+      "note": "Release 0.0.88 documents a 1,000 request limit per tab. Schema compatibility cannot verify returned history.",
+      "tool": "browser_network_requests",
+      "versions": [
+        "0.0.87",
+        "0.0.88"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/b8f571a8d1584820",
+        "Upstream": "https://github.com/microsoft/playwright-mcp",
+        "Release notes": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.88",
+        "Before": "https://registry.npmjs.org/@playwright/mcp/0.0.87",
+        "After": "https://registry.npmjs.org/@playwright/mcp/0.0.88",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/421306/cost"
+      },
+      "profile": [
+        {
+          "package": "@playwright/mcp",
+          "version": "0.0.87",
+          "observed": "2026-12-16T04:37:38Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-/WcMwIUceORKE57VwiRWmvN4XFlC5xhQDJ9kQr6q11I=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin playwright-mcp",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/b8f571a8d1584820",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/b8f571a8d1584820",
+          "method": "recorded list, JCS verified",
+          "change": 421306,
+          "registry": {
+            "integrity": "sha512-ivU11P0el3ZO0LcZtOT/4H0bhJ6fKqQvDZqz1GvMDbUeFxHlW4f2Y6ufJuxXWqcHfNfo6ihYHhiXyjL0ZbcO+Q==",
+            "tarball": "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.87.tgz",
+            "url": "https://registry.npmjs.org/@playwright/mcp/0.0.87"
+          }
+        },
+        {
+          "package": "@playwright/mcp",
+          "version": "0.0.88",
+          "observed": "2026-12-20T16:43:53Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-appICb5yf3SMxVUAvAVDtDMGT5ga7xIm024zesVAtng=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin playwright-mcp",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/b8f571a8d1584820",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/b8f571a8d1584820",
+          "method": "recorded list, JCS verified",
+          "change": 421306,
+          "registry": {
+            "integrity": "sha512-NvUihuqaANa3zfMz3wS5NmbqfgH+ZPEYOkdydz6fIeQaKXgzIZrxEE9tSjUl3JPeuLVwbo0s5LLPWPEDGjz3qQ==",
+            "tarball": "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.88.tgz",
+            "url": "https://registry.npmjs.org/@playwright/mcp/0.0.88"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"playwright/browser_network_requests\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "playwright",
+        "old": "fd670cc0851c78e44a139ed5c224569af3785c5942e718500c9f6442beaad752",
+        "new": "6a9a4809be727f748cc55500bc0543b433064f981aef1226d36e337ac540b678",
+        "initial": "fd670cc0851c78e44a139ed5c224569af3785c5942e718500c9f6442beaad752",
+        "old_version": "1.66.0-alpha-2026-12-10",
+        "new_version": "1.67.0-alpha-2026-12-17",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "browser_network_requests"
+        ],
+        "old_tokens": 4066,
+        "new_tokens": 4071,
+        "histor_old": 4066,
+        "histor_new": 4071,
+        "old_count": 25,
+        "new_count": 25,
+        "tool_delta": {
+          "browser_network_requests": 5
+        },
+        "published": {
+          "before": 4066,
+          "after": 4071,
+          "delta": 5
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "supabase",
+      "title": "Supabase",
+      "category": "Review",
+      "label": "Deprecation guidance changed",
+      "note": "The tool set still has 37 names. Check prompt instructions for get_advisors and get_issues.",
+      "tool": "get_advisors",
+      "versions": [
+        "0.22.0",
+        "0.23.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/6ac2e4c420ca0197",
+        "Upstream": "https://github.com/supabase/mcp",
+        "Before": "https://registry.npmjs.org/@supabase/mcp-server-supabase/0.22.0",
+        "After": "https://registry.npmjs.org/@supabase/mcp-server-supabase/0.23.0",
+        "Archive token receipt": "https://histor.modelmarket.dev/api/v1/changes/1028336/cost"
+      },
+      "profile": [
+        {
+          "package": "@supabase/mcp-server-supabase",
+          "version": "0.22.0",
+          "observed": "2026-12-20T17:02:00Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-fAmGWMWB5oMzQFZj68/bND+VlE1TUmOLeLfMVyGv06s=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-supabase",
+            "network": "no route out",
+            "supplied": {
+              "env": [
+                "SUPABASE_ACCESS_TOKEN"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/6ac2e4c420ca0197",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/6ac2e4c420ca0197",
+          "method": "recorded list, JCS verified",
+          "change": 1028336,
+          "registry": {
+            "integrity": "sha512-uUKXJBWQb0dCFSOKsKF2k5AS5WiFLrelQteDoOLLPnczyI05UQr1S5aDgIJYMhqoevgU1w4Mo5aM4F+qxftZYA==",
+            "tarball": "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.22.0.tgz",
+            "url": "https://registry.npmjs.org/@supabase/mcp-server-supabase/0.22.0"
+          }
+        },
+        {
+          "package": "@supabase/mcp-server-supabase",
+          "version": "0.23.0",
+          "observed": "2026-12-23T17:29:53Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-GAJjsMQ26ETVG2Z77Wk5H6L3uV2Zc3VCqlRJdzVSV6w=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-supabase",
+            "network": "no route out",
+            "supplied": {
+              "env": [
+                "SUPABASE_ACCESS_TOKEN"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/6ac2e4c420ca0197",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/6ac2e4c420ca0197",
+          "method": "recorded list, JCS verified",
+          "change": 1028336,
+          "registry": {
+            "integrity": "sha512-g47Y4W9Z5epgALRKCDuxN7nG7vgsDISj99EcrpXOgPS0w9f+lOIweAUSl1p369F5V8moFmTgI3x6BEQcwC6FKQ==",
+            "tarball": "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.23.0.tgz",
+            "url": "https://registry.npmjs.org/@supabase/mcp-server-supabase/0.23.0"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"supabase/get_advisors\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "supabase",
+        "old": "7c098658c581e68333405663ebcfdb343f95944d5352638b78b7cc5721afd3ab",
+        "new": "180263b0c436e844d51b667bed69391fa2f7b95d99737542aa544977355257ac",
+        "initial": "7c098658c581e68333405663ebcfdb343f95944d5352638b78b7cc5721afd3ab",
+        "old_version": "0.22.0",
+        "new_version": "0.23.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "get_advisors",
+          "get_issues"
+        ],
+        "old_tokens": 7025,
+        "new_tokens": 7115,
+        "histor_old": 7025,
+        "histor_new": 7115,
+        "old_count": 37,
+        "new_count": 37,
+        "tool_delta": {
+          "get_advisors": 5,
+          "get_issues": 85
+        },
+        "published": {
+          "before": 7025,
+          "after": 7115,
+          "delta": 90
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "cloudflare",
+      "title": "Cloudflare Docs",
+      "category": "Review",
+      "label": "An output field stops being required",
+      "note": "The results item no longer requires id. Consumers reading that field should handle missing values. The input-token metric cannot see this.",
+      "tool": "search_cloudflare_documentation",
+      "versions": [
+        "0.4.13",
+        "0.4.14"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/58a411224c6bf352",
+        "Upstream": "https://github.com/cloudflare/mcp-server-cloudflare",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/22945/cost"
+      },
+      "profile": [
+        {
+          "package": "//docs.mcp.cloudflare.com/mcp",
+          "version": "0.4.13",
+          "observed": "2026-09-23T10:58:02Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-bJ48RbMpJyBvgIK8oP1Ev5ae/ZGRJCpUPwZwQotn4Bw=",
+          "launch": null,
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/58a411224c6bf352",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/58a411224c6bf352",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 22945
+        },
+        {
+          "package": "//docs.mcp.cloudflare.com/mcp",
+          "version": "0.4.14",
+          "observed": "2026-10-19T21:38:29Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-GqUyi0vc/Gc1Yb0+T0wNocyaytCWTrjjMWvLOuOPOz4=",
+          "launch": null,
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/58a411224c6bf352",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/58a411224c6bf352",
+          "method": "recorded list, JCS verified",
+          "change": 22945
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"cloudflare/search_cloudflare_documentation\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "cloudflare",
+        "old": "6c9e3c45b32927206f8082bca0fd44bf969efd9191242a543f0670428b67e01c",
+        "new": "1aa5328b4bdcfc673561bd3e4f4c0da1cc9acad0964eb8e3316bcb3ae38f3b3e",
+        "initial": "6c9e3c45b32927206f8082bca0fd44bf969efd9191242a543f0670428b67e01c",
+        "old_version": "0.4.13",
+        "new_version": "0.4.14",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "search_cloudflare_documentation"
+        ],
+        "old_tokens": 251,
+        "new_tokens": 251,
+        "histor_old": 251,
+        "histor_new": 251,
+        "old_count": 2,
+        "new_count": 2,
+        "tool_delta": {},
+        "published": {
+          "before": 251,
+          "after": 251,
+          "delta": 0
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "notion",
+      "title": "Notion",
+      "category": "Stable",
+      "label": "A control with the same digest",
+      "note": "Two package versions returned the same tool set. This cannot establish runtime equivalence.",
+      "tool": "API-get-user",
+      "versions": [
+        "2.5.2",
+        "2.7.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/65c2bbe9eabc25f8",
+        "Upstream": "https://github.com/makenotion/notion-mcp-server",
+        "Before": "https://registry.npmjs.org/@notionhq/notion-mcp-server/2.5.2",
+        "After": "https://registry.npmjs.org/@notionhq/notion-mcp-server/2.7.0"
+      },
+      "profile": [
+        {
+          "package": "@notionhq/notion-mcp-server",
+          "version": "2.5.2",
+          "observed": "2026-10-28T07:40:58Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-7GTc8R63y33PwkBU8TiMRW3cG7Q8eqo0FvukGKakdQ0=",
+          "launch": {
+            "observer": "4",
+            "image": "histor-node@sha256:0c1e2bd2d411aed118a49ef408271422198977fbf0be97a8dc60903c62bfff17",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin notion-mcp-server",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/65c2bbe9eabc25f8",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/65c2bbe9eabc25f8",
+          "method": "recorded list, JCS verified",
+          "registry": {
+            "integrity": "sha512-5nPSwHMnugSGAhSJS5vVIlMao+iTJO9HoWGpCnT8lJNrPy3rZMqs1V/CPiN4MuxF+5EBgRE/f/Tirl6Wfi75Mg==",
+            "tarball": "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.5.2.tgz",
+            "url": "https://registry.npmjs.org/@notionhq/notion-mcp-server/2.5.2"
+          }
+        },
+        {
+          "package": "@notionhq/notion-mcp-server",
+          "version": "2.7.0",
+          "observed": "2026-12-20T16:58:13Z",
+          "protocol": "2025-06-18",
+          "digest": "sha256-7GTc8R63y33PwkBU8TiMRW3cG7Q8eqo0FvukGKakdQ0=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:367ecb75eceb3b6a66c49d3ce319a4ef50c3241d55f425ebae11c640e10e8bf1",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin notion-mcp-server",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/65c2bbe9eabc25f8",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/65c2bbe9eabc25f8",
+          "method": "recorded list, JCS verified",
+          "registry": {
+            "integrity": "sha512-4wDcyOIyazARVdHRTsgNzuOT0T0SyM66dMQGa35AzAHd8QJZUjBSSJKkzNbOCHE7TfWkspxYlUY1vWzpLVZ9mQ==",
+            "tarball": "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.7.0.tgz",
+            "url": "https://registry.npmjs.org/@notionhq/notion-mcp-server/2.7.0"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"notion/API-get-user\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "notion",
+        "old": "ec64dcf11eb7cb7dcfc24054f1388c456ddc1bb43c7aaa3416fba418a6a4750d",
+        "new": "ec64dcf11eb7cb7dcfc24054f1388c456ddc1bb43c7aaa3416fba418a6a4750d",
+        "initial": "ec64dcf11eb7cb7dcfc24054f1388c456ddc1bb43c7aaa3416fba418a6a4750d",
+        "old_version": "1.0.0",
+        "new_version": "1.0.0",
+        "added": [],
+        "removed": [],
+        "changed": [],
+        "old_tokens": 17161,
+        "new_tokens": 17161,
+        "histor_old": 17161,
+        "histor_new": 17161,
+        "old_count": 24,
+        "new_count": 24,
+        "tool_delta": {}
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "oscal",
+      "title": "AWS Labs OSCAL",
+      "category": "Review",
+      "label": "Revised guidance on fact lookup",
+      "note": "The description changed. No hard input break was demonstrated.",
+      "tool": "find_oscal_fact",
+      "versions": [
+        "0.11.0",
+        "0.12.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/967c298be69caf12",
+        "Upstream": "https://github.com/awslabs/mcp-server-for-oscal",
+        "Before": "https://pypi.org/pypi/mcp-server-for-oscal/0.11.0/json",
+        "After": "https://pypi.org/pypi/mcp-server-for-oscal/0.12.0/json",
+        "Archive token receipt": "https://histor.modelmarket.dev/api/v1/changes/1045462/cost"
+      },
+      "profile": [
+        {
+          "package": "mcp-server-for-oscal",
+          "version": "0.11.0",
+          "observed": "2026-12-24T17:44:37Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-pbDvFOPlMH2uVkXnSum8+qvVpUKr79hgIT5YvncaxIQ=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-python@sha256:aa1b29b9fa0d9f1dfc5983db4a71b2a5ec2289e3571641301b32a70c8ed73166",
+            "imageTag": "histor-python:3.13",
+            "runtime": "runsc",
+            "entry": "script mcp-server-for-oscal",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/967c298be69caf12",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/967c298be69caf12",
+          "method": "recorded list, JCS verified",
+          "change": 1045462,
+          "registry": {
+            "url": "https://pypi.org/pypi/mcp-server-for-oscal/0.11.0/json",
+            "filename": "mcp_server_for_oscal-0.11.0-py3-none-any.whl",
+            "sha256": "866a053ffc7b9b7d57dda4a931909628114c29219e804bc20fc6dd54d5fabe91"
+          }
+        },
+        {
+          "package": "mcp-server-for-oscal",
+          "version": "0.12.0",
+          "observed": "2026-12-25T17:48:06Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-YJRwNwXG/UtV4nH4c5EiJcEvSUxPOHTMuvTGjc2vZj0=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-python@sha256:aa1b29b9fa0d9f1dfc5983db4a71b2a5ec2289e3571641301b32a70c8ed73166",
+            "imageTag": "histor-python:3.13",
+            "runtime": "runsc",
+            "entry": "script mcp-server-for-oscal",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/967c298be69caf12",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/967c298be69caf12",
+          "method": "recorded list, JCS verified",
+          "change": 1045462,
+          "registry": {
+            "url": "https://pypi.org/pypi/mcp-server-for-oscal/0.12.0/json",
+            "filename": "mcp_server_for_oscal-0.12.0-py3-none-any.whl",
+            "sha256": "70b1eb21184f09bce775423e7028c7389ef3954d14dc65ef3ac0fa0fe05154c1"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"oscal/find_oscal_fact\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "oscal",
+        "old": "a5b0ef14e3e5307dae5645e74ae9bcfaabd5a542abefd860213e58be771ac484",
+        "new": "6094703705c6fd4b55e271f873912225c12f494c4f3874ccbaf4c68dcdaf663d",
+        "initial": "a5b0ef14e3e5307dae5645e74ae9bcfaabd5a542abefd860213e58be771ac484",
+        "old_version": "0.11.0",
+        "new_version": "0.12.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "find_oscal_fact"
+        ],
+        "old_tokens": 4652,
+        "new_tokens": 4657,
+        "histor_old": 4652,
+        "histor_new": 4657,
+        "old_count": 22,
+        "new_count": 22,
+        "tool_delta": {
+          "find_oscal_fact": 5
+        },
+        "published": {
+          "before": 4652,
+          "after": 4657,
+          "delta": 5
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "filesystem",
+      "title": "MCP Filesystem",
+      "category": "Review",
+      "label": "Four changed definitions",
+      "note": "The recorded launch passed a single sandbox folder. Compare only within the same access profile.",
+      "tool": "edit_file",
+      "versions": [
+        "2.5.0",
+        "2.6.0"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/6d6053538fc22d22",
+        "Upstream": "https://github.com/modelcontextprotocol/servers",
+        "Before": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/2.5.0",
+        "After": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/2.6.0",
+        "Archive token receipt": "https://histor.modelmarket.dev/api/v1/changes/1050764/cost"
+      },
+      "profile": [
+        {
+          "package": "@modelcontextprotocol/server-filesystem",
+          "version": "2.5.0",
+          "observed": "2026-12-20T16:56:15Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-CPqz3EZdJhGRS6VTg2PYIm8wPboQFl0mbIXDpFpMuhU=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:843bb63439451f7f87d86e4a33db6bb85e800ac80891541d4c4e24490faf1771",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-filesystem",
+            "network": "no route out",
+            "supplied": {
+              "args": [
+                "/work/app"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/6d6053538fc22d22",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/6d6053538fc22d22",
+          "method": "recorded list, JCS verified",
+          "change": 1050764,
+          "registry": {
+            "integrity": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
+            "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.5.0.tgz",
+            "url": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/2.5.0"
+          }
+        },
+        {
+          "package": "@modelcontextprotocol/server-filesystem",
+          "version": "2.6.0",
+          "observed": "2026-12-26T18:02:47Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-rnbA8r12yxQ0uxhr1843zlTXcga97kNXHDrHOqoDWFc=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-filesystem",
+            "network": "no route out",
+            "supplied": {
+              "args": [
+                "/work/app"
+              ]
+            }
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/6d6053538fc22d22",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/6d6053538fc22d22",
+          "method": "recorded list, JCS verified",
+          "change": 1050764,
+          "registry": {
+            "integrity": "sha512-F3+4O9CY/jEehp3k6vhmi//tD7/ZQ5WafKpfLfeoxS7MgwXpZR/uPqhLckaapy7Sbb0wGwwRPGy1rlIwHed8Fg==",
+            "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.6.0.tgz",
+            "url": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/2.6.0"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"filesystem/edit_file\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "filesystem",
+        "old": "08fab3dc465d2611914ba5538363d8226f303dba10165d266c85c3a45a4cba15",
+        "new": "ae76c0f2bd76cb1434bb186bd7ce37ce54d77206bdee43571c3ac73aaa035857",
+        "initial": "08fab3dc465d2611914ba5538363d8226f303dba10165d266c85c3a45a4cba15",
+        "old_version": "2.5.0",
+        "new_version": "2.6.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "edit_file",
+          "move_file",
+          "read_multiple_files",
+          "read_text_file"
+        ],
+        "old_tokens": 3446,
+        "new_tokens": 3539,
+        "histor_old": 3446,
+        "histor_new": 3539,
+        "old_count": 18,
+        "new_count": 18,
+        "tool_delta": {
+          "edit_file": 12,
+          "move_file": 11,
+          "read_multiple_files": 31,
+          "read_text_file": 39
+        },
+        "published": {
+          "before": 3446,
+          "after": 3539,
+          "delta": 93
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "memory",
+      "title": "MCP Memory",
+      "category": "Review",
+      "label": "All-or-nothing behavior is documented",
+      "note": "The updated description warns that an unknown entity fails the entire call. This is a text change, not proof of a runtime change.",
+      "tool": "add_observations",
+      "versions": [
+        "2.2.3",
+        "2.2.4"
+      ],
+      "control": false,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/b785420c647569d3",
+        "Upstream": "https://github.com/modelcontextprotocol/servers",
+        "Before": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/2.2.3",
+        "After": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/2.2.4",
+        "Archive token receipt": "https://histor.modelmarket.dev/log/api/v1/changes/421320/cost"
+      },
+      "profile": [
+        {
+          "package": "@modelcontextprotocol/server-memory",
+          "version": "2.2.3",
+          "observed": "2026-12-10T02:56:54Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-DxQoc3JUmpbJSAS6/jR3hB6tyNnHPyA/6kPCuNBeNoI=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:843bb63439451f7f87d86e4a33db6bb85e800ac80891541d4c4e24490faf1771",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-memory",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/b785420c647569d3",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/b785420c647569d3",
+          "method": "reversed recorded patch, JCS verified",
+          "change": 421320,
+          "registry": {
+            "integrity": "sha512-kASjiuDULfPlu6SWqJiE1jAdoRhV9eT0VVe+XK90+GubIjR66/l+pf6ShBzLpZMxLGA/K33b0nePeQ0iOqMmJQ==",
+            "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/-/server-memory-2.2.3.tgz",
+            "url": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/2.2.3"
+          }
+        },
+        {
+          "package": "@modelcontextprotocol/server-memory",
+          "version": "2.2.4",
+          "observed": "2026-12-20T16:58:21Z",
+          "protocol": "2026-07-28",
+          "digest": "sha256-96vymVw7cA4Dk03J52lF6qpgK1DS7C+huFR8rpIxgWo=",
+          "launch": {
+            "observer": "5",
+            "image": "histor-node@sha256:c01f2c4c2f9d5131afe5cb4be9782ff5b8f459a60213fe527f17398a581c55ed",
+            "imageTag": "histor-node:22",
+            "runtime": "runsc",
+            "entry": "bin mcp-server-memory",
+            "network": "no route out"
+          },
+          "origin": "https://histor.modelmarket.dev/api/v1/servers/b785420c647569d3",
+          "archive": "https://histor.modelmarket.dev/log/api/v1/servers/b785420c647569d3",
+          "method": "recorded list, JCS verified",
+          "change": 421320,
+          "registry": {
+            "integrity": "sha512-8ltZxbSU3+dQKDB49UTfCMhSILKdvvTCtsGf8CKiLWq9Plq73fRmSKSJV9tS1Sa+OsKeexln+WXjWPkK9bg+Ow==",
+            "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/-/server-memory-2.2.4.tgz",
+            "url": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/2.2.4"
+          }
+        }
+      ],
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"memory/add_observations\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "memory",
+        "old": "0f14287372549a96c94804bafe3477841eadc8d9c73f203fea43c2b8d05e3682",
+        "new": "f7abf2995c3b700e03934dc9e76945eaaa602b50d2ec2fa1b8547cae9231816a",
+        "initial": "0f14287372549a96c94804bafe3477841eadc8d9c73f203fea43c2b8d05e3682",
+        "old_version": "2.2.3",
+        "new_version": "2.2.4",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "add_observations",
+          "read_graph"
+        ],
+        "old_tokens": 1769,
+        "new_tokens": 1823,
+        "histor_old": 1769,
+        "histor_new": 1823,
+        "old_count": 9,
+        "new_count": 9,
+        "tool_delta": {
+          "add_observations": 32,
+          "read_graph": 22
+        },
+        "published": {
+          "before": 1769,
+          "after": 1823,
+          "delta": 54
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "github",
+      "title": "GitHub Actions tools",
+      "category": "Policy",
+      "label": "A new name needs a policy review",
+      "note": "For a literal name check, the old deny string misses actions_run_trigger. This projection tests only required keys. GitHub resolves aliases in some configuration paths. No live bypass is claimed.",
+      "versions": [
+        "9bf5076f3",
+        "3c53687eb"
+      ],
+      "tool": "run_workflow → actions_run_trigger",
+      "fixture": {
+        "file": ".claude/settings.json",
+        "code": "{\n  \"permissions\": {\n    \"deny\": [\"mcp__github__run_workflow\"]\n  }\n}",
+        "line": 3,
+        "simulated": true
+      },
+      "sources": {
+        "Old declaration": "https://github.com/github/github-mcp-server/blob/9bf5076f3ceb10b833152f8489174100eaaff005/pkg/github/actions.go#L253-L283",
+        "New declaration": "https://github.com/github/github-mcp-server/blob/3c53687eb35a5fe880df9f2efbf11abe9a99388c/pkg/github/actions.go#L510-L556",
+        "Alias map": "https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go",
+        "Alias PR": "https://github.com/github/github-mcp-server/pull/1652",
+        "Client caveat": "https://github.com/github/github-mcp-server/blob/main/docs/tool-renaming.md"
+      },
+      "coverage": "Static evidence",
+      "profile": {
+        "method": "source names and required fields only",
+        "commits": [
+          "9bf5076f3ceb10b833152f8489174100eaaff005",
+          "3c53687eb35a5fe880df9f2efbf11abe9a99388c"
+        ]
+      },
+      "tests": [
+        {
+          "tool": "actions_run_trigger",
+          "input": {
+            "owner": "example",
+            "repo": "demo",
+            "workflow_id": "build.yml",
+            "ref": "main"
+          },
+          "minimal": {
+            "owner": "example",
+            "repo": "demo",
+            "workflow_id": "build.yml",
+            "ref": "main"
+          },
+          "oldValid": true,
+          "newValid": false,
+          "schema": [
+            {
+              "type": "object",
+              "required": [
+                "owner",
+                "repo",
+                "workflow_id",
+                "ref"
+              ]
+            },
+            {
+              "type": "object",
+              "required": [
+                "method",
+                "owner",
+                "repo"
+              ]
+            }
+          ],
+          "path": "$.method",
+          "rule": "$.required",
+          "projection": true
+        }
+      ],
+      "metrics": null,
+      "control": false,
+      "unsupported": []
+    },
+    {
+      "slug": "stripe",
+      "title": "Stripe MCP",
+      "category": "Policy",
+      "label": "A tool filter changed ownership",
+      "note": "0.2.5 parses --tools and requires it. 0.3.4 prints a warning and directs the user to key permissions instead. Verify scope independently. A launcher flag is not a tools/list snapshot.",
+      "versions": [
+        "0.2.5",
+        "0.3.4"
+      ],
+      "tool": "--tools",
+      "fixture": {
+        "file": ".mcp.json",
+        "code": "{\n  \"mcpServers\": {\"stripe\": {\n    \"args\": [\"@stripe/mcp\", \"--tools=customers.read\"]\n  }}\n}",
+        "line": 3,
+        "simulated": true
+      },
+      "sources": {
+        "Before": "https://registry.npmjs.org/@stripe/mcp/-/mcp-0.2.5.tgz",
+        "After": "https://registry.npmjs.org/@stripe/mcp/-/mcp-0.3.4.tgz",
+        "Upstream": "https://github.com/stripe/ai"
+      },
+      "coverage": "Static evidence",
+      "profile": {
+        "method": "verified npm dist.integrity then read package/dist/index.js lines 38–39, 59–61 vs 40–46",
+        "sha256": [
+          "e8ad6034782e24dbca7e7edb182cc69d8298045f3954a7853e476492d7790187",
+          "6d2915f47f8b6e6c7b536971ffe014d9c8763a6758b35e8fa695f90e25782d1d"
+        ]
+      },
+      "tests": [],
+      "metrics": null,
+      "control": false,
+      "unsupported": []
+    },
+    {
+      "slug": "linear",
+      "title": "Linear MCP",
+      "category": "Transport",
+      "label": "The old /sse endpoint was deprecated",
+      "note": "First-party changelogs describe the move to /mcp. The fixture tests endpoint text only. No claims about current uptime.",
+      "versions": [
+        "2025-05-01",
+        "2026-02-05"
+      ],
+      "tool": "/sse → /mcp",
+      "fixture": {
+        "file": ".vscode/mcp.json",
+        "code": "{\n  \"servers\": {\n    \"linear\": {\"url\": \"https://mcp.linear.app/sse\"}\n  }\n}",
+        "line": 3,
+        "simulated": true
+      },
+      "sources": {
+        "Launch": "https://linear.app/changelog/2025-05-01-mcp",
+        "Migration": "https://linear.app/changelog/2026-02-05-linear-mcp-for-product-management",
+        "Current docs": "https://linear.app/docs/mcp"
+      },
+      "coverage": "Static evidence",
+      "profile": {
+        "method": "dated official changelog and endpoint fixture"
+      },
+      "tests": [],
+      "metrics": null,
+      "control": false,
+      "unsupported": []
+    },
+    {
+      "slug": "partstable",
+      "title": "PartsTable",
+      "category": "Date only",
+      "label": "A one-day edit changes the prefix",
+      "note": "The measured date changed from 2026-12-19 to 2026-12-20. This changes serialized text. No provider cache was measured.",
+      "tool": "validate-pn",
+      "versions": [
+        "1.0.0",
+        "1.0.0"
+      ],
+      "control": true,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/2d7db3306d4a9f68",
+        "Snapshot": "https://histor.modelmarket.dev/datasets/2026-12-21/manifest.json",
+        "Event": "https://histor.modelmarket.dev/api/v1/changes/1000016"
+      },
+      "profile": {
+        "id": 1000016,
+        "observed": "2026-12-20T22:15:54Z",
+        "digests": [
+          "sha256-yICsdkXke6cWCa42D8N97D83f0PZnsC01CLrnOcb5G8=",
+          "sha256-TaDTuPlLLP12v24k3YZqngQoliJFDnyFWWPNoNOSBpc="
+        ]
+      },
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"partstable/validate-pn\"]\n---",
+        "simulated": true
+      },
+      "tests": [],
+      "metrics": {
+        "server": "partstable",
+        "old": "c880ac7645e47ba71609ae360fc37dec3f377f43d99ec0b4d422eb9ce71be46f",
+        "new": "4da0d3b8f94b2cfd76bf6e24dd866a9e04289622450e7c855963cda0d3920697",
+        "initial": "c880ac7645e47ba71609ae360fc37dec3f377f43d99ec0b4d422eb9ce71be46f",
+        "old_version": "1.0.0",
+        "new_version": "1.0.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "validate-pn"
+        ],
+        "old_tokens": 905,
+        "new_tokens": 905,
+        "histor_old": 905,
+        "histor_new": 905,
+        "old_count": 5,
+        "new_count": 5,
+        "tool_delta": {}
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "benefits",
+      "title": "Benefits City",
+      "category": "Contract",
+      "label": "An enum shrank at 0.4.0",
+      "note": "offer_expired is no longer accepted. A counterexample is not evidence of a failed business transaction.",
+      "tool": "report_outcome",
+      "versions": [
+        "0.4.0",
+        "0.4.0"
+      ],
+      "control": true,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/9b8fced1f4134db4",
+        "Snapshot": "https://histor.modelmarket.dev/datasets/2026-12-21/manifest.json",
+        "Event": "https://histor.modelmarket.dev/api/v1/changes/1000385"
+      },
+      "profile": {
+        "id": 1000385,
+        "observed": "2026-12-20T23:32:55Z",
+        "digests": [
+          "sha256-q24jDNBMs51Y/beXNbJjII6Fkw1ZJWt+22b15Uf5gVI=",
+          "sha256-se481deHtO7Lf9EsijZiv1Fa6UUTNNQnR2gPPZnUE+g="
+        ]
+      },
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"benefits/report_outcome\"]\n---",
+        "simulated": true
+      },
+      "tests": [
+        {
+          "tool": "report_outcome",
+          "path": "$.outcome_type",
+          "rule": "$.properties.outcome_type.enum",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "offer_id": "demo",
+            "outcome_type": "offer_expired"
+          },
+          "minimal": {
+            "offer_id": "",
+            "outcome_type": "offer_expired"
+          },
+          "schema": [
+            {
+              "type": "object",
+              "required": [
+                "offer_id",
+                "outcome_type"
+              ],
+              "properties": {
+                "offer_id": {
+                  "type": "string"
+                },
+                "outcome_type": {
+                  "type": "string",
+                  "enum": [
+                    "bonus_received",
+                    "bonus_denied",
+                    "unexpected_fee",
+                    "terms_changed",
+                    "offer_expired"
+                  ]
+                },
+                "days_to_payout": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "evidence_tier": {
+                  "type": "string",
+                  "enum": [
+                    "self_reported",
+                    "issuer_notice_excerpt"
+                  ]
+                },
+                "agent_fingerprint": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "offer_id",
+                "outcome_type"
+              ],
+              "properties": {
+                "offer_id": {
+                  "type": "string"
+                },
+                "outcome_type": {
+                  "type": "string",
+                  "enum": [
+                    "bonus_received",
+                    "bonus_denied",
+                    "unexpected_fee",
+                    "terms_changed",
+                    "qualification_dispute",
+                    "requirement_clarification"
+                  ]
+                },
+                "days_to_payout": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "evidence_tier": {
+                  "type": "string",
+                  "enum": [
+                    "self_reported",
+                    "timestamped_fact",
+                    "issuer_notice_excerpt"
+                  ]
+                },
+                "agent_fingerprint": {
+                  "type": "string"
+                }
+              }
+            }
+          ],
+          "sourceSchemaHash": [
+            "6f50f78bae4b4deaab1649eb9219a816a1494ad6133193b8888cb15cb7efa4f4",
+            "bb8028f72179df18dd04c92939e8ec8639ea3c9abfb05cdd7ef80a5a7ea5574f"
+          ]
+        }
+      ],
+      "metrics": {
+        "server": "benefits",
+        "old": "ab6e230cd04cb39d58fdb79735b263208e85930d59256b7edb66f5e547f98152",
+        "new": "b1ee3cd5d787b4eecb7fd12c8a3662bf515ae9451334d42747680f3d99d413e8",
+        "initial": "ab6e230cd04cb39d58fdb79735b263208e85930d59256b7edb66f5e547f98152",
+        "old_version": "0.4.0",
+        "new_version": "0.4.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "benefits_api_docs",
+          "compare_bonuses",
+          "expiring_soon",
+          "get_agent_traffic",
+          "get_bonus",
+          "get_coverage_score",
+          "get_opportunity_graph",
+          "monitor_changes",
+          "optimize_bonus_stack",
+          "report_outcome",
+          "search_bonuses",
+          "submit_opportunity_candidate"
+        ],
+        "old_tokens": 1328,
+        "new_tokens": 1589,
+        "histor_old": 1328,
+        "histor_new": 1589,
+        "old_count": 12,
+        "new_count": 12,
+        "tool_delta": {
+          "benefits_api_docs": 11,
+          "compare_bonuses": 21,
+          "expiring_soon": 16,
+          "get_agent_traffic": 9,
+          "get_bonus": 18,
+          "get_coverage_score": 14,
+          "get_opportunity_graph": 33,
+          "monitor_changes": 16,
+          "optimize_bonus_stack": 27,
+          "report_outcome": 40,
+          "search_bonuses": 40,
+          "submit_opportunity_candidate": 16
+        }
+      },
+      "unsupported": []
+    },
+    {
+      "slug": "shugra",
+      "title": "Shugra",
+      "category": "Contract",
+      "label": "A game ID left the enum",
+      "note": "The observed gameId options changed. The server version remained 0.1.0.",
+      "tool": "create_challenge_link",
+      "versions": [
+        "0.1.0",
+        "0.1.0"
+      ],
+      "control": true,
+      "coverage": "Digest-verified history",
+      "sources": {
+        "History": "https://histor.modelmarket.dev/s/6fe6063b84a43c06",
+        "Snapshot": "https://histor.modelmarket.dev/datasets/2026-12-21/manifest.json",
+        "Event": "https://histor.modelmarket.dev/api/v1/changes/1000211"
+      },
+      "profile": {
+        "id": 1000211,
+        "observed": "2026-12-20T23:06:34Z",
+        "digests": [
+          "sha256-8i/i5OrXUJVQ5zJRmHmCVQn+dpj5K46fFK2f9TjnLKo=",
+          "sha256-glIXdrSNjZSLmb8RJBkeSUtO4TlbN9+U2CIU4507Emo="
+        ]
+      },
+      "fixture": {
+        "file": ".github/agents/triage.md",
+        "line": 3,
+        "code": "---\nname: triage\ntools: [\"shugra/create_challenge_link\"]\n---",
+        "simulated": true
+      },
+      "tests": [
+        {
+          "tool": "create_challenge_link",
+          "path": "$.gameId",
+          "rule": "$.properties.gameId.enum",
+          "oldValid": true,
+          "newValid": false,
+          "input": {
+            "gameId": "crate-smasher",
+            "targetScore": 1
+          },
+          "minimal": {
+            "gameId": "crate-smasher",
+            "targetScore": 1
+          },
+          "schema": [
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "properties": {
+                "gameId": {
+                  "type": "string",
+                  "enum": [
+                    "baby-bounce",
+                    "penalty-shootout",
+                    "circuit-grid",
+                    "bomb-defusal",
+                    "catapult-siege",
+                    "gravity-protector",
+                    "famous-forgers",
+                    "hogwash",
+                    "risky-landing",
+                    "crate-smasher",
+                    "wild-wild-golf",
+                    "dual-dunk",
+                    "bamboo-barber",
+                    "emc-blank",
+                    "zoo-flipper",
+                    "grave-robber",
+                    "egg-hand-spoon",
+                    "badger-delivery",
+                    "robot-election",
+                    "ninja-sokoban",
+                    "cry-wolf",
+                    "storm-chaser",
+                    "gravatris",
+                    "poc-fada"
+                  ]
+                },
+                "targetScore": {
+                  "type": "number",
+                  "minimum": 1
+                },
+                "challengerName": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "gameId",
+                "targetScore"
+              ]
+            },
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "properties": {
+                "gameId": {
+                  "type": "string",
+                  "enum": [
+                    "baby-bounce",
+                    "penalty-shootout",
+                    "circuit-grid",
+                    "bomb-defusal",
+                    "catapult-siege",
+                    "gravity-protector",
+                    "famous-forgers",
+                    "hogwash",
+                    "risky-landing",
+                    "wild-wild-golf",
+                    "dual-dunk",
+                    "bamboo-barber",
+                    "emc-blank",
+                    "zoo-flipper",
+                    "grave-robber",
+                    "egg-hand-spoon",
+                    "badger-delivery",
+                    "robot-election",
+                    "ninja-sokoban",
+                    "cry-wolf",
+                    "storm-chaser",
+                    "gravatris",
+                    "poc-fada"
+                  ]
+                },
+                "targetScore": {
+                  "type": "number",
+                  "minimum": 1
+                },
+                "challengerName": {
+                  "type": "string",
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "gameId",
+                "targetScore"
+              ]
+            }
+          ],
+          "sourceSchemaHash": [
+            "b8e3c3503d460fdd1705052b6629ca15012b305b1c484237989eac5fee2277c7",
+            "0cdff5f8f403e1b473dfad476ea6d8307e3e7fd6a36990b5353c36da6d1f7486"
+          ]
+        }
+      ],
+      "metrics": {
+        "server": "shugra",
+        "old": "f22fe2e4ead7509550e732519879825509fe7698f92b8e9f14ad9ff538e72caa",
+        "new": "82521776b48d8d948b99bf1124191e494b4ee1395b37df94d82214e39d3b126a",
+        "initial": "f22fe2e4ead7509550e732519879825509fe7698f92b8e9f14ad9ff538e72caa",
+        "old_version": "0.1.0",
+        "new_version": "0.1.0",
+        "added": [],
+        "removed": [],
+        "changed": [
+          "create_challenge_link",
+          "launch_game",
+          "list_daily_games"
+        ],
+        "old_tokens": 691,
+        "new_tokens": 693,
+        "histor_old": 691,
+        "histor_new": 693,
+        "old_count": 4,
+        "new_count": 4,
+        "tool_delta": {
+          "create_challenge_link": -5,
+          "launch_game": 10,
+          "list_daily_games": -3
+        }
+      },
+      "unsupported": []
+    }
+  ]
+}

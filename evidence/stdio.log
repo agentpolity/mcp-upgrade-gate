@@ -1,0 +1,2 @@
+macOS isolated two-page tools/list, own dummy process {'scope': 'fixture', 'serverInfo': {'version': '1'}, 'tools': [{'name': 'first', 'inputSchema': {'type': 'object'}}, {'name': 'last', 'inputSchema': {'type': 'object'}}], 'complete': True, 'method': 'isolated stdio, profile-specific'}
+failed startup -> AST fallback {'scope': 'fixture', 'status': 'INCOMPLETE', 'complete': False, 'tools': [], 'reason': 'EOFError', 'static': [{'name': 'a', 'line': 1, 'syntax': 'registerTool'}, {'name': 'b', 'line': 2, 'syntax': 'tool'}]}

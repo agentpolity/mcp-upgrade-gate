@@ -1,0 +1,30 @@
+== CPython 3.11 · uv sync --frozen ==
+Resolved 27 packages in 4ms
+Checked 25 packages in 0.49ms
+Python 3.11.16
+All checks passed!
+30 files already formatted
+..............................................                           [100%]
+46 passed in 1.38s
+Explorer and JSON match. 18 rows, 10 case paths rechecked on reduced schemas (including GitHub projection).
+Full arrays supplied: False
+== CPython 3.12 · uv sync --frozen ==
+Resolved 27 packages in 4ms
+Checked 25 packages in 0.56ms
+Python 3.12.14
+All checks passed!
+30 files already formatted
+..............................................                           [100%]
+46 passed in 1.26s
+Explorer and JSON match. 18 rows, 10 case paths rechecked on reduced schemas (including GitHub projection).
+Full arrays supplied: False
+== CPython 3.13 · uv sync --frozen ==
+Resolved 27 packages in 4ms
+Checked 24 packages in 0.47ms
+Python 3.13.15
+All checks passed!
+30 files already formatted
+..............................................                           [100%]
+46 passed in 1.27s
+Explorer and JSON match. 18 rows, 10 case paths rechecked on reduced schemas (including GitHub projection).
+Full arrays supplied: False

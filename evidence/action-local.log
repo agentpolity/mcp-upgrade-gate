@@ -1,0 +1,7 @@
+Local composite Bash step with the locked wheelhouse. No hosted jobs.
+MCP Upgrade Gate returned 0. See job summary and runner SARIF.
+1 files · 1 references · 0 compared pairs 0 blocking · 2 warnings. Not a security guarantee.
+Summary blocks: 1 SARIF findings: 2
+MCP Upgrade Gate returned 1. See job summary and runner SARIF.
+14 files · 6 references · 3 compared pairs 3 blocking · 7 warnings. Not a security guarantee.
+Summary blocks: 1 SARIF findings: 10

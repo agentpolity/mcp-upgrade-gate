@@ -1,0 +1,10 @@
+include NOTICE LICENSE
+include docs/index.html docs/leaderboard.json
+include action.yml
+include .github/workflows/*.yml
+include .github/ISSUE_TEMPLATE/*.yml
+include .github/dependabot.yml
+include scripts/*.py scripts/*.sh
+include ORG_PROFILE_README.md SHOW_HN.md
+include CONTRIBUTING.md TRADEMARKS.md SECURITY.md CODE_OF_CONDUCT.md RELEASING.md CHANGELOG.md
+include uv.lock

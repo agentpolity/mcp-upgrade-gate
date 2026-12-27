@@ -1,0 +1,26 @@
+name: Data correction or dispute
+description: Request a correction to an MCP Upgrade Gate entry or its attribution.
+title: "[Data correction] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Use the private security channel for sensitive material. Never include credentials, private repositories or production traces.
+  - type: input
+    id: entry
+    attributes:
+      label: Case slug, affected version or source
+      placeholder: mongodb / 3.5.0 to 3.6.0
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change and why?
+      description: Explain the discrepancy, affected field or attribution issue.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public supporting material
+      description: Link to a public release, archive receipt, license or reproducible example if available.

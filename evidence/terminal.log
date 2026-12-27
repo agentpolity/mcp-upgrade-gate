@@ -1,0 +1,182 @@
+$ uvx --offline --python 3.12 --from ./docs/mcp_upgrade_gate-0.1.0-py3-none-any.whl mcp-upgrade-gate demo
+Installed 19 packages in 10ms
+MCP Upgrade Gate  /  offline  /  no telemetry
+14 files · 6 references · 3 compared pairs
+clock  1 → 2 tools   23 → 559 tokens   772daebb8d → ed18c6228a
+github  1 → 1 tools   18 → 18 tokens   35682b89e8 → 167627570b
+mongodb  1 → 1 tools   666 → 676 tokens   19f085765a → 3fa14882f8
+WARN UNPINNED  .vscode/mcp.json:6  /  mongodb-mcp-server has no exact version in this declaration  [bffdc82f383f21aa5621]
+WARN SILENT_DRIFT  .mcp-upgrade/current/clock.json:1  clock/  same serverInfo.version, different tool definitions  [5ca0686ea8f6bb1a5b5b]
+WARN CONTEXT_BLOAT  .mcp-upgrade/current/clock.json:1  clock/  tool list grew  [462dc6a4f95f63f57db1]
+WARN CACHE_BUST  AGENTS.md:1  clock/now  date-only change, possible cache invalidation  [8dc42ebe76fea19c50c4]
+WARN DEFINITION_CHANGED  AGENTS.md:1  clock/now  description changed  [6c1b220b7f2699829ace]
+WARN REVIEW_ALIAS  .claude/settings.json:4  github/run_workflow  name absent in complete candidate declaration  [8a0adb38627a71d4dd4a]
+  $.name  old ✓  new ✗  {"name": "run_workflow"}
+  membership, not execution
+BLOCK PERMISSION_BYPASS  .claude/settings.json:4  github/run_workflow  literal restriction misses successor. Runtime access untested  [1fc0eb12240fee481a27]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+WARN UNSUPPORTED  .mcp.json:7  github/actions  CAN'T TELL: toolset membership is server-specific  [4092e5dab474c7725f62]
+BLOCK BREAKING_CONTRACT  .claude/skills/release/SKILL.md:2  mongodb/create-index  an old input fails the new schema  [5cacfccf398b0230a46b]
+  $.definition  old ✓  new ✗  {"collection": "", "connectionId": "", "database": "", "definition": []}
+  rule $.properties.definition.minItems
+  saved call examples.jsonl:1
+  also .github/agents/triage.md:3
+BLOCK BREAKING_CONTRACT  .claude/skills/release/SKILL.md:2  mongodb/create-index  an old input fails the new schema  [fe4ea43f411960b3aa88]
+  $.definition  old ✓  new ✗  {"collection": "", "connectionId": "", "database": "", "definition": [{"keys": {}, "type": "classic"}, {"keys": {}, "type": "classic"}]}
+  rule $.properties.definition.maxItems
+  also .github/agents/triage.md:3
+3 blocking · 7 warnings. Not a security guarantee.
+Exit 1 (three expected blocking findings)
+
+Fixture scan commands below use the same uvx --offline --python 3.12 --from <absolute-wheel-path> prefix.
+Disposable consumer fixture, tracked files:
+.agents/skills/example/SKILL.md
+.claude/settings.json
+.claude/skills/release/SKILL.md
+.cursor/mcp.json
+.cursor/skills/triage/SKILL.md
+.github/agents/triage.md
+.github/copilot-instructions.md
+.mcp-upgrade-gate.yaml
+.mcp-upgrade/baseline/clock.json
+.mcp-upgrade/baseline/github.json
+.mcp-upgrade/baseline/mongodb.json
+.mcp-upgrade/current/clock.json
+.mcp-upgrade/current/github.json
+.mcp-upgrade/current/mongodb.json
+.mcp.json
+.vscode/mcp.json
+AGENTS.md
+CLAUDE.md
+claude_desktop_config.json
+examples.jsonl
+package.json
+pyproject.toml
+
+$ mcp-upgrade-gate
+MCP Upgrade Gate  /  offline  /  no telemetry
+22 files · 13 references · 3 compared pairs
+clock  1 → 2 tools   23 → 559 tokens   772daebb8d → ed18c6228a
+github  1 → 1 tools   18 → 18 tokens   35682b89e8 → 167627570b
+mongodb  1 → 1 tools   666 → 676 tokens   19f085765a → 3fa14882f8
+WARN UNPINNED  .vscode/mcp.json:6  /  mongodb-mcp-server has no exact version in this declaration  [bffdc82f383f21aa5621]
+WARN UNPINNED  package.json:1  /  @playwright/mcp has no exact version in this declaration  [0ea8aa36309c2a4c6724]
+WARN UNPINNED  pyproject.toml:2  /  mcp has no exact version in this declaration  [7e7c51f2e066050cb4e4]
+WARN INCOMPLETE  .cursor/mcp.json:1  chrome/  CAN'T TELL: missing complete baseline or candidate  [7082d914dc5a523cfeca]
+WARN SILENT_DRIFT  .mcp-upgrade/current/clock.json:1  clock/  same serverInfo.version, different tool definitions  [5ca0686ea8f6bb1a5b5b]
+WARN CONTEXT_BLOAT  .mcp-upgrade/current/clock.json:1  clock/  tool list grew  [462dc6a4f95f63f57db1]
+WARN CACHE_BUST  AGENTS.md:1  clock/now  date-only change, possible cache invalidation  [9e23b710fe9a2e8cac80]
+  also CLAUDE.md:1
+WARN DEFINITION_CHANGED  AGENTS.md:1  clock/now  description changed  [403a66feb2dafacd74d3]
+  also CLAUDE.md:1
+WARN REVIEW_ALIAS  .agents/skills/example/SKILL.md:2  github/run_workflow  name absent in complete candidate declaration  [9afb8f7566800b8fd067]
+  $.name  old ✓  new ✗  {"name": "run_workflow"}
+  membership, not execution
+  also .claude/settings.json:4
+  also claude_desktop_config.json:1
+WARN UNSUPPORTED  .agents/skills/example/SKILL.md:2  github/run_workflow  CAN'T TELL: review alternative name resolution in this client  [6e1d1426c6c1a66cb327]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+BLOCK PERMISSION_BYPASS  .claude/settings.json:4  github/run_workflow  literal restriction misses successor. Runtime access untested  [1fc0eb12240fee481a27]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+WARN UNSUPPORTED  claude_desktop_config.json:1  github/run_workflow  CAN'T TELL: review alternative name resolution in this client  [252cfbe92994af1063d2]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+WARN UNSUPPORTED  .mcp.json:7  github/actions  CAN'T TELL: toolset membership is server-specific  [4092e5dab474c7725f62]
+BLOCK BREAKING_CONTRACT  .claude/skills/release/SKILL.md:2  mongodb/create-index  an old input fails the new schema  [a478ba09b5e6e0a12b93]
+  $.definition  old ✓  new ✗  {"collection": "", "connectionId": "", "database": "", "definition": []}
+  rule $.properties.definition.minItems
+  saved call examples.jsonl:1
+  also .cursor/skills/triage/SKILL.md:2
+  also .github/agents/triage.md:3
+  also .cursor/skills/triage/SKILL.md:4
+  also .github/copilot-instructions.md:1
+BLOCK BREAKING_CONTRACT  .claude/skills/release/SKILL.md:2  mongodb/create-index  an old input fails the new schema  [15e90cc1e9cf12eed4a3]
+  $.definition  old ✓  new ✗  {"collection": "", "connectionId": "", "database": "", "definition": [{"keys": {}, "type": "classic"}, {"keys": {}, "type": "classic"}]}
+  rule $.properties.definition.maxItems
+  also .cursor/skills/triage/SKILL.md:2
+  also .github/agents/triage.md:3
+  also .cursor/skills/triage/SKILL.md:4
+  also .github/copilot-instructions.md:1
+3 blocking · 12 warnings. Not a security guarantee.
+
+Exit 1 0.341s
+$ mcp-upgrade-gate --base HEAD --summary summary.md --sarif report.sarif
+MCP Upgrade Gate  /  offline  /  no telemetry
+22 files · 13 references · 3 compared pairs
+clock  1 → 2 tools   23 → 559 tokens   772daebb8d → ed18c6228a
+github  1 → 1 tools   18 → 18 tokens   35682b89e8 → 167627570b
+mongodb  1 → 1 tools   666 → 676 tokens   19f085765a → 3fa14882f8
+WARN SILENT_DRIFT  .mcp-upgrade/current/clock.json:1  clock/  same serverInfo.version, different tool definitions  [5ca0686ea8f6bb1a5b5b]
+WARN CONTEXT_BLOAT  .mcp-upgrade/current/clock.json:1  clock/  tool list grew  [462dc6a4f95f63f57db1]
+WARN CACHE_BUST  AGENTS.md:1  clock/now  date-only change, possible cache invalidation  [9e23b710fe9a2e8cac80]
+  also CLAUDE.md:1
+WARN DEFINITION_CHANGED  AGENTS.md:1  clock/now  description changed  [403a66feb2dafacd74d3]
+  also CLAUDE.md:1
+WARN REVIEW_ALIAS  .agents/skills/example/SKILL.md:2  github/run_workflow  name absent in complete candidate declaration  [9afb8f7566800b8fd067]
+  $.name  old ✓  new ✗  {"name": "run_workflow"}
+  membership, not execution
+  also .claude/settings.json:4
+  also claude_desktop_config.json:1
+WARN UNSUPPORTED  .agents/skills/example/SKILL.md:2  github/run_workflow  CAN'T TELL: review alternative name resolution in this client  [6e1d1426c6c1a66cb327]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+BLOCK PERMISSION_BYPASS  .claude/settings.json:4  github/run_workflow  literal restriction misses successor. Runtime access untested  [1fc0eb12240fee481a27]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+WARN UNSUPPORTED  claude_desktop_config.json:1  github/run_workflow  CAN'T TELL: review alternative name resolution in this client  [252cfbe92994af1063d2]
+  successor: actions_run_trigger
+  https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go
+BLOCK BREAKING_CONTRACT  .claude/skills/release/SKILL.md:2  mongodb/create-index  an old input fails the new schema  [a478ba09b5e6e0a12b93]
+  $.definition  old ✓  new ✗  {"collection": "", "connectionId": "", "database": "", "definition": []}
+  rule $.properties.definition.minItems
+  saved call examples.jsonl:1
+  also .cursor/skills/triage/SKILL.md:2
+  also .github/agents/triage.md:3
+  also .cursor/skills/triage/SKILL.md:4
+  also .github/copilot-instructions.md:1
+BLOCK BREAKING_CONTRACT  .claude/skills/release/SKILL.md:2  mongodb/create-index  an old input fails the new schema  [15e90cc1e9cf12eed4a3]
+  $.definition  old ✓  new ✗  {"collection": "", "connectionId": "", "database": "", "definition": [{"keys": {}, "type": "classic"}, {"keys": {}, "type": "classic"}]}
+  rule $.properties.definition.maxItems
+  also .cursor/skills/triage/SKILL.md:2
+  also .github/agents/triage.md:3
+  also .cursor/skills/triage/SKILL.md:4
+  also .github/copilot-instructions.md:1
+3 blocking · 7 warnings. Not a security guarantee.
+
+Exit 1 0.825s
+$ mcp-upgrade-gate --base HEAD
+MCP Upgrade Gate  /  offline  /  no telemetry
+22 files · 13 references · 3 compared pairs
+clock  1 → 2 tools   23 → 559 tokens   772daebb8d → ed18c6228a
+github  1 → 1 tools   18 → 18 tokens   35682b89e8 → 167627570b
+mongodb  1 → 1 tools   666 → 676 tokens   19f085765a → 3fa14882f8
+0 blocking · 0 warnings. Not a security guarantee.
+
+Exit 0 0.951s
+$ mcp-upgrade-gate approve
+Approved clock 081501d873de3442
+Approved github 25326c43da4fd135
+Approved mongodb e0a210ffa918fb5e
+
+Exit 0 0.196s
+$ mcp-upgrade-gate
+MCP Upgrade Gate  /  offline  /  no telemetry
+22 files · 13 references · 3 compared pairs
+clock  2 → 2 tools   559 → 559 tokens   ed18c6228a → ed18c6228a
+github  1 → 1 tools   18 → 18 tokens   167627570b → 167627570b
+mongodb  1 → 1 tools   676 → 676 tokens   3fa14882f8 → 3fa14882f8
+WARN UNPINNED  .vscode/mcp.json:6  /  mongodb-mcp-server has no exact version in this declaration  [bffdc82f383f21aa5621]
+WARN UNPINNED  package.json:1  /  @playwright/mcp has no exact version in this declaration  [0ea8aa36309c2a4c6724]
+WARN UNPINNED  pyproject.toml:2  /  mcp has no exact version in this declaration  [7e7c51f2e066050cb4e4]
+WARN INCOMPLETE  .cursor/mcp.json:1  chrome/  CAN'T TELL: missing complete baseline or candidate  [7082d914dc5a523cfeca]
+WARN UNSUPPORTED  .agents/skills/example/SKILL.md:2  github/run_workflow  CAN'T TELL: reference absent from both manifests  [19e992cab525d44c9250]
+WARN UNSUPPORTED  .claude/settings.json:4  github/run_workflow  CAN'T TELL: reference absent from both manifests  [91e88601cd5989c69136]
+WARN UNSUPPORTED  .mcp.json:7  github/actions  CAN'T TELL: toolset membership is server-specific  [4092e5dab474c7725f62]
+WARN UNSUPPORTED  claude_desktop_config.json:1  github/run_workflow  CAN'T TELL: reference absent from both manifests  [84d35de00f541fe69528]
+WARN UNSUPPORTED  claude_desktop_config.json:1  github/run_workflow  CAN'T TELL: reference absent from both manifests  [6d54b1eaf3d06c35f2c1]
+0 blocking · 9 warnings. Not a security guarantee.
+
+Exit 0 0.371s

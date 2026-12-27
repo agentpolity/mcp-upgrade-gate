@@ -1,0 +1,33 @@
+GitHub API latest stable release and tag-to-commit review, 2026-12-27 JST
+actions/checkout v7.0.1 3d3c42e5aac5ba805825da76410c181273ba90b1 https://github.com/actions/checkout/releases/tag/v7.0.1
+actions/configure-pages v6.0.0 45bfe0192ca1faeb007ade9deae92b16b8254a0d https://github.com/actions/configure-pages/releases/tag/v6.0.0
+actions/deploy-pages v5.0.1 368f82528645a54fb793d4d04e342629a3f51346 https://github.com/actions/deploy-pages/releases/tag/v5.0.1
+actions/download-artifact v8.0.2 9000827ccba6bdab643e8b6fd33ac0654aef8333 https://github.com/actions/download-artifact/releases/tag/v8.0.2
+actions/upload-artifact v7.0.2 cf430e030ddbb5b0abf93d22962f4752f3646cd9 https://github.com/actions/upload-artifact/releases/tag/v7.0.2
+actions/upload-pages-artifact v5.0.1 184611a949513b20f61dfa428290541c8711cfdf https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1
+astral-sh/setup-uv v10.4.2 36300bab3f61b84e19f32b6bd26b7897f3c7e951 https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2
+pypa/gh-action-pypi-publish v1.14.3 7245906fb61fa33a13554f9d5fb856fe61758086 https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.14.3
+1.7.12
+actionlint: no findings for CI, release, Pages or ten-line consumer example.
+Checking mcp_upgrade_gate-0.1.0-py3-none-any.whl: PASSED
+Checking mcp_upgrade_gate-0.1.0.tar.gz: PASSED
+mcp_upgrade_gate-0.1.0-py3-none-any.whl matches 14 source files, CLI entry point, metadata and legal notices.
+All 18 case objects identical to prior evidence, including URLs and payloads.
+Project paths and bytes scanned (excluding .git). Previous identity matches: 0.
+Wheel paths and uncompressed bytes scanned. 22 entries. Previous identity matches: 0.
+Verified wheel entry point, requirement, license, NOTICE and source bytes.
+Source distribution scanned, no previous identifiers.
+Apache license identical to downloaded text: True
+Wheel SHA-256: 2ac672909ff3ddd2b03f709336bf947895fdd315bb5850a45efdc515d441c22d
+Unpacked sdist test, Python 3.12
+46 passed in 1.56s
+Publication logic tests below use mocked API and git responses only. No public runs.
+Simulated check workflows: [] tags: []
+Simulated main workflows: ['ci.yml', 'pages.yml'] tags: []
+Simulated skip workflows: ['ci.yml', 'pages.yml'] tags: []
+Simulated failure workflows: ['ci.yml'] tags: []
+Simulated release workflows: ['ci.yml', 'pages.yml', 'release.yml'] tags: ['v0.1.0', 'v0']
+Public command transition with simulated PyPI metadata against the built wheel, temporary copy only
+Verified mcp-upgrade-gate 0.1.0. Updated 2 quickstart files.
+Verified mcp-upgrade-gate 0.1.0. Updated 0 quickstart files.
+Mock PyPI in isolated copy, quickstarts verified. Actual project remains on local mode.

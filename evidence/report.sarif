@@ -1,0 +1,234 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "MCP Upgrade Gate"
+        }
+      },
+      "results": [
+        {
+          "ruleId": "SILENT_DRIFT",
+          "level": "warning",
+          "message": {
+            "text": "same serverInfo.version, different tool definitions "
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "5ca0686ea8f6bb1a5b5b"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp-upgrade/current/clock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CONTEXT_BLOAT",
+          "level": "warning",
+          "message": {
+            "text": "tool list grew "
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "462dc6a4f95f63f57db1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".mcp-upgrade/current/clock.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CACHE_BUST",
+          "level": "warning",
+          "message": {
+            "text": "date-only change, possible cache invalidation now"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "9e23b710fe9a2e8cac80"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AGENTS.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "DEFINITION_CHANGED",
+          "level": "warning",
+          "message": {
+            "text": "description changed now"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "403a66feb2dafacd74d3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "AGENTS.md"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "REVIEW_ALIAS",
+          "level": "warning",
+          "message": {
+            "text": "name absent in complete candidate declaration run_workflow"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "9afb8f7566800b8fd067"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/example/SKILL.md"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "UNSUPPORTED",
+          "level": "warning",
+          "message": {
+            "text": "CAN'T TELL: review alternative name resolution in this client run_workflow"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "6e1d1426c6c1a66cb327"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".agents/skills/example/SKILL.md"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "PERMISSION_BYPASS",
+          "level": "error",
+          "message": {
+            "text": "literal restriction misses successor. Runtime access untested run_workflow"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "1fc0eb12240fee481a27"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "UNSUPPORTED",
+          "level": "warning",
+          "message": {
+            "text": "CAN'T TELL: review alternative name resolution in this client run_workflow"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "252cfbe92994af1063d2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "claude_desktop_config.json"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "BREAKING_CONTRACT",
+          "level": "error",
+          "message": {
+            "text": "an old input fails the new schema create-index"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "a478ba09b5e6e0a12b93"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/release/SKILL.md"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "BREAKING_CONTRACT",
+          "level": "error",
+          "message": {
+            "text": "an old input fails the new schema create-index"
+          },
+          "partialFingerprints": {
+            "mcpUpgradeGate/v1": "15e90cc1e9cf12eed4a3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/skills/release/SKILL.md"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
