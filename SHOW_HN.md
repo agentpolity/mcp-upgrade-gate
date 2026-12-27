@@ -1,31 +1,33 @@
-# Show HN launch copy
+# Show HN: Diff MCP server upgrades against your Git repo files, offline
 
-Editorial draft for the maintainer. [HN's community rules](https://news.ycombinator.com/newsguidelines.html) require a human-authored submission. Use the actual release and your own words. Do not automate posting.
+**Submission URL**
 
-## Title
+https://agentpolity.github.io/mcp-upgrade-gate/
 
-Show HN: MCP Upgrade Gate – Find broken tool references in your Git repo, offline
+## First comment draft
 
-## Link
+When an MCP server changes a tool, I still have to find the line in our repo that depends on it. That might be a saved call in a test fixture or a deny rule in `.claude/settings.json`. MCP Upgrade Gate puts the line next to the change and, when it finds one, an input that used to validate.
 
-[MCP Upgrade Gate explorer](https://agentpolity.github.io/mcp-upgrade-gate/) · [Source at agentpolity/mcp-upgrade-gate](https://github.com/agentpolity/mcp-upgrade-gate)
+I checked the digests of 12 selected pairs of `tools/list` snapshots against HISTOR. In three pairs I found inputs that passed the old schema and failed the new one.
 
-Before submitting, verify the public explorer, source and release in a clean browser.
+MongoDB 3.5.0 → 3.6.0 kept 27 tools. An empty `definition` array used to validate for `create-index`. The new schema requires exactly one entry. Chrome DevTools 1.16.0 → 1.17.0 dropped `selector` from `take_snapshot`, so `{"pageId":1,"selector":"main"}` fails validation. Sentry 4.8.0 → 4.9.0 added seven tools. The serialized tool list grew from 33,213 to 39,329 tokens (+6,116 tokens with `o200k_base`).
 
-## Launch story
+Separately, GitHub renamed `run_workflow` to `actions_run_trigger`. A deny list that compares names literally and contains only `mcp__github__run_workflow` misses the new name. Some clients resolve aliases, so the gate flags a gap only when you explicitly configure literal matching.
 
-I wanted to answer a question that a server-side diff leaves open. Which line in my own repository should I change before upgrading an MCP server?
+```sh
+uvx mcp-upgrade-gate demo
+```
 
-I compared 12 historical MCP tool-list pairs. Three had inputs that validated against the old declaration and failed the newer one. One example is MongoDB’s create-index. The tool count stayed at 27, but the definition array went from accepting zero or multiple entries to requiring exactly one. Chrome DevTools dropped a selector field from take_snapshot. There are seven failing paths in the selected pairs. These are schema counterexamples, not seven production incidents.
+The demo uses a simulated repo and exits 1 on purpose.
 
-The trickier case was a renamed GitHub Actions tool. A literal deny list can miss a renamed tool, but some clients resolve aliases. The checker shows the rule, the name mapping and the repository line. It refuses to claim a permission gap when it cannot establish how that rule is matched.
+Snyk Agent Scan checks for security risks, and mcpdiff compares server interfaces. HISTOR records what servers advertised over time, and the gate checks how a change affects files in your checkout.
 
-The command scans tracked client settings, Skills, custom agents, instructions and package declarations. It runs without a model, a token or telemetry. You can start with no configuration. For an actual upgrade decision, give it two complete manifests for the same scope. It can also check saved examples locally. A partial capture cannot establish removal.
+It doesn't test runtime behavior or prompt injection. Without two comparable manifests, the check fails closed on removal claims and reports `INCOMPLETE` as a CI warning.
 
-The explorer includes controls and the two token totals that differed when I reconstructed JSON from the archive. You can try the examples in a browser without installing anything.
+Where did the last MCP upgrade break something in your repo, and how did you track it down?
 
-I’d particularly like to hear about two cases. Which tool reference did a real upgrade break for you? Which warning would you immediately turn off in CI?
+When a tool is renamed, what evidence would you want before allowing CI to block the merge over a stale deny rule?
 
-## Before posting
+---
 
-Read [Show HN](https://news.ycombinator.com/showhn.html), test the published link in a clean browser, make sure the source is downloadable, and verify the install command outside the development checkout. Keep replies focused on individual receipts and corrections.
+**Maintainer note** — Use your own words when posting under the [HN guidelines](https://news.ycombinator.com/newsguidelines.html) and [Show HN guidelines](https://news.ycombinator.com/showhn.html). Check the [measurements and source links](https://github.com/agentpolity/mcp-upgrade-gate/blob/main/evidence/RESULTS.md) and [GitHub alias map](https://github.com/github/github-mcp-server/blob/63c7db030a081b0ff1a4de7ab10f237da4fac491/pkg/github/deprecated_tool_aliases.go).
