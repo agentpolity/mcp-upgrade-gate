@@ -18,7 +18,7 @@ Wheel paths and uncompressed bytes scanned. 22 entries. Previous identity matche
 Verified wheel entry point, requirement, license, NOTICE and source bytes.
 Source distribution scanned, no previous identifiers.
 Apache license identical to downloaded text: True
-Wheel SHA-256: 2ac672909ff3ddd2b03f709336bf947895fdd315bb5850a45efdc515d441c22d
+Pre-publication local build SHA-256: 2ac672909ff3ddd2b03f709336bf947895fdd315bb5850a45efdc515d441c22d
 Unpacked sdist test, Python 3.12
 46 passed in 1.56s
 Publication logic tests below use mocked API and git responses only. No public runs.
@@ -31,3 +31,13 @@ Public command transition with simulated PyPI metadata against the built wheel, 
 Verified mcp-upgrade-gate 0.1.0. Updated 2 quickstart files.
 Verified mcp-upgrade-gate 0.1.0. Updated 0 quickstart files.
 Mock PyPI in isolated copy, quickstarts verified. Actual project remains on local mode.
+
+Published distributions · v0.1.0 · 77d35f075b2b0cf2081ae7e01ecbbd180a873106
+https://github.com/agentpolity/mcp-upgrade-gate/actions/runs/52062262744
+mcp_upgrade_gate-0.1.0-py3-none-any.whl matches the GitHub build and PyPI SHA256 db113301a20222d2253a71ee9b61e158b4f556c5fd4fbf3e364fcecdeaf83395
+Publishers [{'environment': 'pypi', 'kind': 'GitHub', 'repository': 'agentpolity/mcp-upgrade-gate', 'workflow': 'release.yml'}]
+mcp_upgrade_gate-0.1.0.tar.gz matches the GitHub build and PyPI SHA256 0ed0d0ed50149a774f9c0c742225ec2b56666cd09bbdd2aa7a337b593f709bf4
+Publishers [{'environment': 'pypi', 'kind': 'GitHub', 'repository': 'agentpolity/mcp-upgrade-gate', 'workflow': 'release.yml'}]
+pypi-attestations verify pypi --repository https://github.com/agentpolity/mcp-upgrade-gate
+OK: mcp_upgrade_gate-0.1.0-py3-none-any.whl
+OK: mcp_upgrade_gate-0.1.0.tar.gz

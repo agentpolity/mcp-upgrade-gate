@@ -227,7 +227,7 @@ jobs:
         with: {fetch-depth: 0, persist-credentials: false}
       - uses: agentpolity/mcp-upgrade-gate@v0.1.0</pre>
 <!-- gate:action -->
-<p>For use after the v0.1.0 tag and PyPI release. Until then, use the local wheel. Use a read-only checkout without secrets.</p>
+<p>Use the official Action with a read-only checkout and no secrets. Pin a reviewed commit in production.</p>
 <!-- /gate:action --></section>
 <section class="panel" id="early"><h2>What should we cover next?</h2>
 <p>Early access · Include public server names only. Leave out private repository URLs and credentials.</p>
@@ -260,8 +260,8 @@ const file='mcp_upgrade_gate-0.1.0-py3-none-any.whl',local=location.protocol==='
 $('#one').textContent='uvx --from '+(local?'./docs/'+file:'"'+new URL(file,location.href).href+'"')+' mcp-upgrade-gate demo';
 $('#wheelHelp').textContent=local?'Run from the project root. If you downloaded the wheel separately, use its local path.':'This uses the wheel hosted next to the explorer.';
 // gate:install
-const quickStart=[local?'uvx --from . mcp-upgrade-gate demo':$('#one').textContent,local?'Pre-release · From the source root · Demo exits 1.':'Pre-release wheel · Demo exits 1. Setup may download dependencies.'];
-const actionHelp='After publication only · See Quickstart for prerequisites.';
+const quickStart=['uvx mcp-upgrade-gate demo','PyPI · Demo exits 1 by design.'];
+const actionHelp='Use the official Action with a read-only checkout.';
 // /gate:install
 const commands={uvx:quickStart,cli:['mcp-upgrade-gate','After installation · Scan tracked files in this checkout.'],ci:[$('#ci').textContent,actionHelp]};
 function tab(k){

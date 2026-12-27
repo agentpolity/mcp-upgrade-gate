@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 — prepared for release
+## [v0.1.0](https://github.com/agentpolity/mcp-upgrade-gate/releases/tag/v0.1.0) — 2026-12-27
 
 - Added offline repository discovery, schema counterexamples, literal policy checks, drift and token warnings, explicit incomplete coverage, and optional local capture.
 - Added incremental pull request summaries, local SARIF and version-pinned execution.

@@ -17,27 +17,3 @@ Chromium 149.0.7827.55 headless, offline=True, file://
   18/18 cases / all source link counts / 10 examples + 10 minimal fixtures / diff / no overflow
   deep links / 3 command tabs / clipboard payload (stub) / escaped draft / official correction template
   page exceptions + console errors = 0 / HTTP(S) requests = 0
-
-Isolated second copy with mock PyPI response, tested only in staging.
-Verified mcp-upgrade-gate 0.1.0. Updated 2 quickstart files.
-Verified mcp-upgrade-gate 0.1.0. Updated 0 quickstart files.
-Mock PyPI in isolated copy, quickstarts verified. Actual project remains on local mode.
-Chromium 149.0.7827.55 headless, offline=True, file://
-1380 1136 dark theme persisted / default dark / 48px bar / metrics / screenshot
-  /, j, k, Esc / search by tool, name, missing entry / reopen
-  filters 3/12/3/3/15 / token delta descending, ascending, reset
-  18/18 cases / all source link counts / 10 examples + 10 minimal fixtures / diff / no overflow
-  deep links / 3 command tabs / clipboard payload (stub) / escaped draft / official correction template
-  page exceptions + console errors = 0 / HTTP(S) requests = 0
-1380 1136 light theme persisted / default dark / 48px bar / metrics / screenshot
-  /, j, k, Esc / search by tool, name, missing entry / reopen
-  filters 3/12/3/3/15 / token delta descending, ascending, reset
-  18/18 cases / all source link counts / 10 examples + 10 minimal fixtures / diff / no overflow
-  deep links / 3 command tabs / clipboard payload (stub) / escaped draft / official correction template
-  page exceptions + console errors = 0 / HTTP(S) requests = 0
-393 920 dark theme persisted / default dark / 48px bar / metrics / screenshot
-  /, j, k, Esc / search by tool, name, missing entry / reopen
-  filters 3/12/3/3/15 / token delta descending, ascending, reset
-  18/18 cases / all source link counts / 10 examples + 10 minimal fixtures / diff / no overflow
-  deep links / 3 command tabs / clipboard payload (stub) / escaped draft / official correction template
-  page exceptions + console errors = 0 / HTTP(S) requests = 0

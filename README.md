@@ -9,10 +9,10 @@ See which saved calls, tool filters and agent instructions are exposed to an MCP
 ## Try it
 
 <!-- gate:install -->
-**Pre-release** · From the downloaded source directory with Python 3.11+ and uv, run
+With Python 3.11+ and uv, run
 
 ```sh
-uvx --from ./docs/mcp_upgrade_gate-0.1.0-py3-none-any.whl mcp-upgrade-gate demo
+uvx mcp-upgrade-gate demo
 ```
 <!-- /gate:install -->
 
@@ -103,7 +103,7 @@ Tokens are summed per compact UTF-8 JSON tool using o200k_base. Primary uses nam
 ## Pull requests
 
 <!-- gate:action -->
-**After publication only.** The example targets the planned `v0.1.0` tag. Until it and the package are public, [our CI](.github/workflows/ci.yml) exercises a local Action and wheelhouse.
+Use the official Action at the version below or a reviewed full commit.
 <!-- /gate:action -->
 
 ```yaml
